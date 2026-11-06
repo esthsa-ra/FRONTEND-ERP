@@ -1,111 +1,188 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Importamos nuestros Design Tokens.
+   Aquí están definidos los colores, temas, tamaños y bordes. */
+@import "./shared/styles/tokens.css";
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+/* ==========================================================
+   DARK MODE CON data-theme
+   Habilita `dark:*` de Tailwind cuando html[data-theme="dark"].
+   ========================================================== */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+
+/* ==========================================================
+   LAYOUT RAÍZ
+   ========================================================== */
+html {
+  font-size: var(--ui-root-font-size);
+  line-height: var(--ui-leading-normal);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/*
+  Evitamos desbordamientos horizontales y garantizamos
+  que la aplicación ocupe como mínimo toda la pantalla.
+*/
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
+html,
+body,
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  min-height: 100dvh;
+  overflow-x: hidden;
 }
 
+/* ==========================================================
+   3. ESTILOS GENERALES DEL BODY
+   ========================================================== */
+
+/*
+  El fondo y el texto no tienen colores fijos.
+  Se alimentan de los tokens correspondientes al tema
+  que esté activo: claro u oscuro.
+*/
 body {
   margin: 0;
+  font-size: var(--ui-text-base);
+  background-color: var(--ui-bg-main);
+  color: var(--ui-text-primary);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* ==========================================================
+   4. UTILIDAD GLOBAL PARA BORDES CONFIGURABLES
+   ========================================================== */
+/*
+  Clase reutilizable para componentes que deben respetar
+  la configuración de bordes elegida por el usuario.
+
+  none    = sin borde
+  subtle  = borde suave
+  strong  = borde marcado
+
+  Ejemplo:
+  <div className="ui-border">Contenido</div>
+*/
+
+.ui-border {
+  border: var(--ui-border-width)
+          var(--ui-border-style)
+          var(--ui-border-color);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+
+/* ==========================================================
+   5. TRANSICIÓN VISUAL DEL TEMA
+   ========================================================== */
+
+/*
+  Capa utilizada para las transiciones visuales
+  entre el tema claro y oscuro.
+
+  El elemento puede activarse agregando la clase
+  is-animating desde React.
+*/
+
+.theme-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+}
+
+.theme-transition-overlay.is-animating {
+  transition: clip-path 0.6s ease;
+  clip-path: inset(0 0 0 0);
+}
+
+
+
+/* ==========================================================
+   TOAST DESIGN SYSTEM (Ant DEsign Notificication) cambiaremos 
+Antes se usaba soaner pero ahora usarems Ant Design Notification
+   ========================================================== */
+
+/* --- Base: forma, fondo y texto compartidos por todos los tipos --- */
+.toast--base {
+  border-radius: 10px !important;
+  font-family: inherit !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18) !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+}
+
+/* --- Éxito: Cyan --- */
+.toast--success {
+  background-color: var(--color-bg-main-2) !important;
+  border-color: var(--color-cyan-500) !important;
+  color: var(--color-cyan-500) !important;
+  --toast-icon-color: var(--color-cyan-500) !important;
+}
+
+/* --- Error: Pink --- */
+.toast--error {
+  background-color: var(--color-bg-main-2) !important;
+  border-color: var(--color-pink-500) !important;
+  color: var(--color-pink-500) !important;
+  --toast-icon-color: var(--color-pink-500) !important;
+}
+
+/* --- Advertencia: Yellow --- */
+.toast--warning {
+  background-color: var(--color-bg-main-2) !important;
+  border-color: var(--color-yellow-500) !important;
+  color: var(--color-yellow-500) !important;
+  --toast-icon-color: var(--color-yellow-500) !important;
+}
+
+/* --- Confirmación / Default: Purple --- */
+.toast--default {
+  background-color: var(--color-bg-main-2) !important;
+  border-color: var(--color-purple-500) !important;
+  color: var(--color-purple-500) !important;
+  --toast-icon-color: var(--color-purple-500) !important;
+}
+
+/* --- Información: Blue --- */
+.toast--info {
+  background-color: var(--color-bg-main-2) !important;
+  border-color: var(--color-blue-500) !important;
+  color: var(--color-blue-500) !important;
+  --toast-icon-color: var(--color-blue-500) !important;
+}
+
+/* Iconos SVG heredan el color del toast */
+.toast--success [data-icon],
+.toast--error [data-icon],
+.toast--warning [data-icon],
+.toast--default [data-icon],
+.toast--info [data-icon] {
+  color: inherit !important;
+}
+
+/* Descripción secundaria: ligero alpha sobre el color principal */
+.toast--success [data-description],
+.toast--error [data-description],
+.toast--warning [data-description],
+.toast--default [data-description],
+.toast--info [data-description] {
+  opacity: 0.8 !important;
+  color: inherit !important;
+}
+
+/* ==========================================================
+   SHARED ANIMATIONS
+   ========================================================== */
+
+@keyframes fadeInCard {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }

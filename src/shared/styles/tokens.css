@@ -1,0 +1,434 @@
+/* ==========================================================
+   DESIGN TOKENS — Fuente única de verdad del ERP
+   data-theme  → light | dark
+   data-accent → blue | red | green
+   data-border → none | subtle | strong
+   data-radius → rounded | semi-rounded | square
+   data-font-size → small | normal | large
+   ========================================================== */
+
+
+/* ==========================================================
+   1. PALETA BASE
+   ========================================================== */
+
+:root {
+  /* Azul */
+  --palette-blue-500: #1366F5;
+  --palette-blue-20: rgba(19, 102, 245, 0.20);
+
+  /* Rojo */
+  --palette-red-500: #F71B62;
+  --palette-red-20: rgba(247, 27, 98, 0.20);
+
+  /* Verde */
+  --palette-green-500: #16A34A;
+  --palette-green-20: rgba(22, 163, 74, 0.20);
+
+  /* Cyan / Gray / Yellow / Purple (antes en index.css) */
+  --palette-cyan-20: rgba(1, 194, 242, 0.20);
+  --palette-gray-20: rgba(148, 147, 151, 0.20);
+
+  /* Semánticos */
+  --ui-danger: #F71B62;
+  --ui-success: #01C2F2;
+  --ui-warning: #F4A411;
+  --ui-confirmation: #8B7DB4;
+  --ui-neutral: #949397;
+
+  /* Base */
+  --palette-white: #FFFFFF;
+  --palette-black: #000000;
+
+  /* Alpha negros / blancos (compat con index.css antiguo) */
+  --palette-black-10: rgba(0, 0, 0, 0.10);
+  --palette-black-40: rgba(0, 0, 0, 0.40);
+  --palette-black-60: rgba(0, 0, 0, 0.60);
+  --palette-black-80: rgba(0, 0, 0, 0.80);
+
+  --palette-white-10: rgba(255, 255, 255, 0.10);
+  --palette-white-40: rgba(255, 255, 255, 0.40);
+  --palette-white-60: rgba(255, 255, 255, 0.60);
+  --palette-white-80: rgba(255, 255, 255, 0.80);
+}
+
+
+/* ==========================================================
+   2. TEMA CLARO
+   ========================================================== */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Fondos */
+  --ui-bg-main: #F4FAFE;
+  --ui-bg-surface: #FFFFFF;
+  --ui-bg-elevated: #FFFFFF;
+  --ui-bg-sidebar: #FFFFFF;
+  --ui-bg-muted: #F1F5F9;
+
+  /* Textos */
+  --ui-text-primary: rgba(0, 0, 0, 0.80);
+  --ui-text-secondary: rgba(0, 0, 0, 0.60);
+  --ui-text-tertiary: rgba(0, 0, 0, 0.40);
+  --ui-text-quaternary: rgba(0, 0, 0, 0.10);
+
+  /* Bordes */
+  --ui-border-soft: rgba(0, 0, 0, 0.10);
+  --ui-border-medium: rgba(0, 0, 0, 0.20);
+  --ui-border-strong: rgba(0, 0, 0, 0.40);
+}
+
+
+/* ==========================================================
+   3. TEMA OSCURO
+   ========================================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Fondos */
+  --ui-bg-main: #0A0C10;
+  --ui-bg-surface: #000000;
+  --ui-bg-elevated: #000000;
+  --ui-bg-sidebar: #000000;
+  --ui-bg-muted: #11151C;
+
+  /* Textos */
+  --ui-text-primary: rgba(255, 255, 255, 0.80);
+  --ui-text-secondary: rgba(255, 255, 255, 0.60);
+  --ui-text-tertiary: rgba(255, 255, 255, 0.40);
+  --ui-text-quaternary: rgba(255, 255, 255, 0.10);
+
+  /* Bordes */
+  --ui-border-soft: rgba(255, 255, 255, 0.10);
+  --ui-border-medium: rgba(255, 255, 255, 0.20);
+  --ui-border-strong: rgba(255, 255, 255, 0.40);
+}
+
+
+/* ==========================================================
+   4. COLOR DE ACENTO (independiente del tema)
+   ========================================================== */
+
+:root,
+:root[data-accent="blue"] {
+  --ui-primary: var(--palette-blue-500);
+  --ui-primary-soft: var(--palette-blue-20);
+  --ui-primary-hover: #1056D5;
+  --ui-primary-contrast: #FFFFFF;
+}
+
+:root[data-accent="red"] {
+  --ui-primary: var(--palette-red-500);
+  --ui-primary-soft: var(--palette-red-20);
+  --ui-primary-hover: #D91452;
+  --ui-primary-contrast: #FFFFFF;
+}
+
+:root[data-accent="green"] {
+  --ui-primary: var(--palette-green-500);
+  --ui-primary-soft: var(--palette-green-20);
+  --ui-primary-hover: #15803D;
+  --ui-primary-contrast: #FFFFFF;
+}
+
+
+/* ==========================================================
+   5. BORDES (visibilidad)
+   ========================================================== */
+
+:root {
+  --ui-border-width: 1px;
+  --ui-border-style: solid;
+  --ui-border-color: var(--ui-border-soft);
+}
+
+:root[data-border="none"] {
+  --ui-border-width: 0px;
+  --ui-border-style: none;
+  --ui-border-color: transparent;
+}
+
+:root[data-border="subtle"] {
+  --ui-border-width: 1px;
+  --ui-border-style: solid;
+  --ui-border-color: var(--ui-border-soft);
+}
+
+:root[data-border="strong"] {
+  --ui-border-width: 1px;
+  --ui-border-style: solid;
+  --ui-border-color: var(--ui-border-strong);
+}
+
+
+/* ==========================================================
+   6. BORDER RADIUS CONFIGURABLE
+   rounded       → radio generoso (default)
+   semi-rounded  → radio sutil (comportamiento anterior)
+   square        → sin redondeo
+   ========================================================== */
+
+:root,
+:root[data-radius="rounded"] {
+  --ui-radius-sm: 0.5rem;    /*  8px */
+  --ui-radius-md: 0.75rem;   /* 12px */
+  --ui-radius-lg: 1rem;      /* 16px */
+  --ui-radius-xl: 1.5rem;    /* 24px */
+}
+
+:root[data-radius="semi-rounded"] {
+  --ui-radius-sm: 0.25rem;   /*  4px */
+  --ui-radius-md: 0.375rem;  /*  6px */
+  --ui-radius-lg: 0.5rem;    /*  8px */
+  --ui-radius-xl: 0.75rem;   /* 12px */
+}
+
+:root[data-radius="square"] {
+  --ui-radius-sm: 0px;
+  --ui-radius-md: 0px;
+  --ui-radius-lg: 0px;
+  --ui-radius-xl: 0px;
+}
+
+:root {
+  --ui-radius-none: 0px;
+  --ui-radius-full: 9999px;
+}
+
+
+/* ==========================================================
+   7. TAMAÑO DE TIPOGRAFÍA (preparado para el futuro)
+   ========================================================== */
+
+:root {
+  --ui-root-font-size: 16px;
+
+  --ui-text-2xs: 0.625rem;
+  --ui-text-xs: 0.75rem;
+  --ui-text-sm: 0.8125rem;
+  --ui-text-base: 0.875rem;
+  --ui-text-md: 1rem;
+  --ui-text-lg: 1.125rem;
+  --ui-text-xl: 1.25rem;
+  --ui-text-2xl: 1.5rem;
+}
+
+:root[data-font-size="small"]  { --ui-root-font-size: 15px; }
+:root[data-font-size="normal"] { --ui-root-font-size: 16px; }
+:root[data-font-size="large"]  { --ui-root-font-size: 17px; }
+
+
+/* ==========================================================
+   8. ALTURA DE LÍNEA
+   ========================================================== */
+
+:root {
+  --ui-leading-tight: 1.25;
+  --ui-leading-normal: 1.5;
+  --ui-leading-relaxed: 1.625;
+}
+
+
+/* ==========================================================
+   9. ESPACIADOS
+   ========================================================== */
+
+:root {
+  --ui-space-0: 0px;
+  --ui-space-0-5: 0.125rem;
+  --ui-space-1: 0.25rem;
+  --ui-space-1-5: 0.375rem;
+  --ui-space-2: 0.5rem;
+  --ui-space-3: 0.75rem;
+  --ui-space-4: 1rem;
+  --ui-space-5: 1.25rem;
+  --ui-space-6: 1.5rem;
+  --ui-space-8: 2rem;
+  --ui-space-10: 2.5rem;
+  --ui-space-12: 3rem;
+}
+
+
+/* ==========================================================
+   10. ALTURAS DE CONTROLES
+   ========================================================== */
+
+:root {
+  --ui-control-xs: 1.5rem;
+  --ui-control-sm: 1.75rem;
+  --ui-control-md: 2rem;
+  --ui-control-lg: 2.5rem;
+}
+
+
+/* ==========================================================
+   11. TAMAÑOS DE ICONOS
+   ========================================================== */
+
+:root {
+  --ui-icon-xs: 0.75rem;
+  --ui-icon-sm: 1rem;
+  --ui-icon-md: 1.25rem;
+  --ui-icon-lg: 1.5rem;
+}
+
+
+/* ==========================================================
+   12. COMPATIBILIDAD CON NOMBRES ANTERIORES
+   Permite que los componentes existentes sigan funcionando
+   mientras migras gradualmente a los nuevos tokens --ui-*.
+   ========================================================== */
+
+:root {
+  --color-blue-500: var(--palette-blue-500);
+  --color-blue-20: var(--palette-blue-20);
+
+  --color-pink-500: var(--palette-red-500);
+  --color-pink-20: var(--palette-red-20);
+
+  --color-cyan-500: var(--ui-success);
+  --color-cyan-20: var(--palette-cyan-20);
+
+  --color-gray-500: var(--ui-neutral);
+  --color-gray-20: var(--palette-gray-20);
+
+  --color-yellow-500: var(--ui-warning);
+  --color-purple-500: var(--ui-confirmation);
+
+  --color-white: var(--palette-white);
+  --color-black: var(--palette-black);
+
+  --color-black-10: var(--palette-black-10);
+  --color-black-40: var(--palette-black-40);
+  --color-black-60: var(--palette-black-60);
+  --color-black-80: var(--palette-black-80);
+
+  --color-white-10: var(--palette-white-10);
+  --color-white-40: var(--palette-white-40);
+  --color-white-60: var(--palette-white-60);
+  --color-white-80: var(--palette-white-80);
+
+  --color-bg-main-1: var(--ui-bg-main);
+  --color-bg-main-2: var(--ui-bg-surface);
+  --color-bg-main-3: var(--ui-bg-elevated);
+  --color-bg-sidebar: var(--ui-bg-sidebar);
+
+  --color-text-primary: var(--ui-text-primary);
+  --color-text-secondary: var(--ui-text-secondary);
+  --color-text-tertiary: var(--ui-text-tertiary);
+  --color-text-quaternary: var(--ui-text-quaternary);
+
+  --color-text-link: var(--ui-primary);
+  --color-text-alert: var(--ui-danger);
+  --color-text-highlight: var(--ui-success);
+
+  --color-border-light: var(--ui-border-soft);
+  --color-border-medium: var(--ui-border-strong);
+}
+
+
+/* ==========================================================
+   13. CONEXIÓN CON TAILWIND 4
+   ========================================================== */
+
+@theme inline {
+  /* Colores dinámicos */
+  --color-primary: var(--ui-primary);
+  --color-primary-hover: var(--ui-primary-hover);
+  --color-primary-soft: var(--ui-primary-soft);
+  --color-primary-contrast: var(--ui-primary-contrast);
+
+  --color-danger: var(--ui-danger);
+  --color-success: var(--ui-success);
+  --color-warning: var(--ui-warning);
+  --color-confirmation: var(--ui-confirmation);
+  --color-neutral: var(--ui-neutral);
+
+  /* Superficies */
+  --color-background: var(--ui-bg-main);
+  --color-surface: var(--ui-bg-surface);
+  --color-elevated: var(--ui-bg-elevated);
+  --color-sidebar: var(--ui-bg-sidebar);
+  --color-muted: var(--ui-bg-muted);
+
+  /* Textos */
+  --color-foreground: var(--ui-text-primary);
+  --color-text-secondary: var(--ui-text-secondary);
+  --color-text-muted: var(--ui-text-tertiary);
+  --color-text-link: var(--ui-primary);
+  --color-text-alert: var(--ui-danger);
+  --color-text-highlight: var(--ui-success);
+
+  /* Bordes */
+  --color-border: var(--ui-border-color);
+
+  /* Paleta estática */
+  --color-blue-500: var(--palette-blue-500);
+  --color-pink-500: var(--palette-red-500);
+  --color-cyan-500: var(--ui-success);
+  --color-gray-500: var(--ui-neutral);
+  --color-yellow-500: var(--ui-warning);
+  --color-purple-500: var(--ui-confirmation);
+
+  /* Alpha negro/blanco (utilities tipo bg-black-10) */
+  --color-black-10: var(--palette-black-10);
+  --color-black-40: var(--palette-black-40);
+  --color-black-60: var(--palette-black-60);
+  --color-black-80: var(--palette-black-80);
+  --color-white-10: var(--palette-white-10);
+  --color-white-40: var(--palette-white-40);
+  --color-white-60: var(--palette-white-60);
+  --color-white-80: var(--palette-white-80);
+
+  /* Tipografía */
+  --text-2xs: var(--ui-text-2xs);
+  --text-xs: var(--ui-text-xs);
+  --text-sm: var(--ui-text-sm);
+  --text-base: var(--ui-text-base);
+  --text-md: var(--ui-text-md);
+  --text-lg: var(--ui-text-lg);
+  --text-xl: var(--ui-text-xl);
+  --text-2xl: var(--ui-text-2xl);
+
+  /* Line height */
+  --leading-tight: var(--ui-leading-tight);
+  --leading-normal: var(--ui-leading-normal);
+  --leading-relaxed: var(--ui-leading-relaxed);
+
+  /* Espaciados */
+  --spacing-0: var(--ui-space-0);
+  --spacing-0-5: var(--ui-space-0-5);
+  --spacing-1: var(--ui-space-1);
+  --spacing-1-5: var(--ui-space-1-5);
+  --spacing-2: var(--ui-space-2);
+  --spacing-3: var(--ui-space-3);
+  --spacing-4: var(--ui-space-4);
+  --spacing-5: var(--ui-space-5);
+  --spacing-6: var(--ui-space-6);
+  --spacing-8: var(--ui-space-8);
+  --spacing-10: var(--ui-space-10);
+  --spacing-12: var(--ui-space-12);
+
+  /* Radios (dinámicos según data-radius) */
+  --radius-none: var(--ui-radius-none);
+  --radius-sm: var(--ui-radius-sm);
+  --radius-md: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-lg);
+  --radius-xl: var(--ui-radius-xl);
+  --radius-full: var(--ui-radius-full);
+
+  /* Alturas de controles */
+  --spacing-control-xs: var(--ui-control-xs);
+  --spacing-control-sm: var(--ui-control-sm);
+  --spacing-control-md: var(--ui-control-md);
+  --spacing-control-lg: var(--ui-control-lg);
+
+  /* Iconos */
+  --spacing-icon-xs: var(--ui-icon-xs);
+  --spacing-icon-sm: var(--ui-icon-sm);
+  --spacing-icon-md: var(--ui-icon-md);
+  --spacing-icon-lg: var(--ui-icon-lg);
+}
