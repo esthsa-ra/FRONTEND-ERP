@@ -5,6 +5,26 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>frontend-erp</title>
+    <script>
+      // Anti-FOUC: aplica preferencias visuales ANTES de que React monte.
+      // Lee la misma clave de localStorage que Zustand ("ui-store").
+      ;(function () {
+        var D = { theme:'light', accent:'blue', fontSize:'normal', radius:'rounded', border:'subtle' };
+        var V = {
+          theme:    ['light','dark'],
+          accent:   ['blue','red','green'],
+          fontSize: ['small','normal','large'],
+          radius:   ['rounded','semi-rounded','square'],
+          border:   ['none','subtle','strong']
+        };
+        var s;
+        try { s = JSON.parse(localStorage.getItem('ui-store')).state; } catch(e) { /* noop */ }
+        var r = document.documentElement;
+        for (var k in D) {
+          r.dataset[k] = (s && V[k] && V[k].indexOf(s[k]) !== -1) ? s[k] : D[k];
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
