@@ -1,7 +1,7 @@
-import { DesignLabPage } from "@/feature/Page";
+import { RouterProvider } from "react-router-dom";
 
-function App() {
-  return <DesignLabPage />;
+import { router } from "@/app/router/router.config";
+
+export default function App() {
+  return <RouterProvider router={router} />;
 }
-
-export default App;
