@@ -90,20 +90,19 @@ export const DesignLabPage: React.FC = () => {
         </header>
 
         {/* CONTROLES DE PERSONALIZACIÓN */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           
           {/* MODO VISUAL */}
           <div className="p-4 bg-[var(--ui-bg-surface)] rounded-[var(--ui-radius-md)] ui-border space-y-3">
-            <div className="flex items-center gap-2 font-medium text-xs md:text-sm">
+            <div className="flex items-center gap-2 font-medium text-sm">
               {theme === "dark" ? <Moon size={16} className="text-primary" /> : <Sun size={16} className="text-primary" />}
               <span>Modo</span>
             </div>
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-2">
               <Button
                 type={theme === "light" ? "primary" : "default"}
                 onClick={() => setTheme("light")}
                 icon={<Sun size={14} />}
-                size="small"
                 block
               >
                 Claro
@@ -112,7 +111,6 @@ export const DesignLabPage: React.FC = () => {
                 type={theme === "dark" ? "primary" : "default"}
                 onClick={() => setTheme("dark")}
                 icon={<Moon size={14} />}
-                size="small"
                 block
               >
                 Oscuro
@@ -122,11 +120,11 @@ export const DesignLabPage: React.FC = () => {
 
           {/* COLOR DE ACENTO */}
           <div className="p-4 bg-[var(--ui-bg-surface)] rounded-[var(--ui-radius-md)] ui-border space-y-3">
-            <div className="flex items-center gap-2 font-medium text-xs md:text-sm">
+            <div className="flex items-center gap-2 font-medium text-sm">
               <Palette size={16} className="text-primary" />
               <span>Acento</span>
             </div>
-            <div className="grid grid-cols-3 gap-1">
+            <div className="grid grid-cols-3 gap-1.5">
               {ACCENT_COLORS.map((col: AccentColor) => {
                 const label = col === "blue" ? "Azul" : col === "red" ? "Rojo" : "Verde";
                 const isSelected = accent === col;
@@ -135,8 +133,7 @@ export const DesignLabPage: React.FC = () => {
                     key={col}
                     type={isSelected ? "primary" : "default"}
                     onClick={() => setAccent(col)}
-                    size="small"
-                    className="capitalize text-xs px-1"
+                    className="capitalize text-xs"
                     block
                   >
                     {label}
@@ -148,11 +145,11 @@ export const DesignLabPage: React.FC = () => {
 
           {/* ESCALA TIPOGRÁFICA */}
           <div className="p-4 bg-[var(--ui-bg-surface)] rounded-[var(--ui-radius-md)] ui-border space-y-3">
-            <div className="flex items-center gap-2 font-medium text-xs md:text-sm">
+            <div className="flex items-center gap-2 font-medium text-sm">
               <Type size={16} className="text-primary" />
               <span>Fuente</span>
             </div>
-            <div className="grid grid-cols-3 gap-1">
+            <div className="grid grid-cols-3 gap-1.5">
               {FONT_SIZES.map((size: FontSize) => {
                 const label = size === "small" ? "Sm" : size === "normal" ? "Md" : "Lg";
                 return (
@@ -160,8 +157,7 @@ export const DesignLabPage: React.FC = () => {
                     key={size}
                     type={fontSize === size ? "primary" : "default"}
                     onClick={() => setFontSize(size)}
-                    size="small"
-                    className="text-xs px-1"
+                    className="text-xs"
                     block
                   >
                     {label}
@@ -173,11 +169,11 @@ export const DesignLabPage: React.FC = () => {
 
           {/* RADIOS DE BORDES */}
           <div className="p-4 bg-[var(--ui-bg-surface)] rounded-[var(--ui-radius-md)] ui-border space-y-3">
-            <div className="flex items-center gap-2 font-medium text-xs md:text-sm">
+            <div className="flex items-center gap-2 font-medium text-sm">
               <Square size={16} className="text-primary" />
               <span>Radio</span>
             </div>
-            <div className="grid grid-cols-3 gap-1">
+            <div className="grid grid-cols-3 gap-1.5">
               {RADIUS_AXES.map((rad: RadiusAxis) => {
                 const label = rad === "rounded" ? "Redon" : rad === "semi-rounded" ? "Semi" : "Recto";
                 return (
@@ -185,8 +181,7 @@ export const DesignLabPage: React.FC = () => {
                     key={rad}
                     type={radius === rad ? "primary" : "default"}
                     onClick={() => setRadius(rad)}
-                    size="small"
-                    className="text-xs px-1"
+                    className="text-xs"
                     block
                   >
                     {label}
@@ -198,11 +193,11 @@ export const DesignLabPage: React.FC = () => {
 
           {/* INTENSIDAD DE BORDE */}
           <div className="p-4 bg-[var(--ui-bg-surface)] rounded-[var(--ui-radius-md)] ui-border space-y-3">
-            <div className="flex items-center gap-2 font-medium text-xs md:text-sm">
+            <div className="flex items-center gap-2 font-medium text-sm">
               <Layers size={16} className="text-primary" />
               <span>Borde</span>
             </div>
-            <div className="grid grid-cols-3 gap-1">
+            <div className="grid grid-cols-3 gap-1.5">
               {BORDER_AXES.map((b: BorderAxis) => {
                 const label = b === "none" ? "Sin" : b === "subtle" ? "Sutil" : "Fuerte";
                 return (
@@ -210,8 +205,7 @@ export const DesignLabPage: React.FC = () => {
                     key={b}
                     type={border === b ? "primary" : "default"}
                     onClick={() => setBorder(b)}
-                    size="small"
-                    className="text-xs px-1"
+                    className="text-xs"
                     block
                   >
                     {label}

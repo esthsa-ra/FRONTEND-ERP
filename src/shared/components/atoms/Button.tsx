@@ -1,56 +1,38 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { forwardRef } from "react";
 import { Button as AntButton, Tooltip } from "antd";
 import type { ButtonProps } from "antd";
 
 export type AppButtonProps = {
-  /** Texto del botón. Si no se pasa, es solo icono. */
+  /** Texto del botón */
   children?: React.ReactNode;
-  /** Icono del botón. */
+  /** Icono del botón */
   icon?: React.ReactNode;
-  /** Tooltip. Se muestra SOLO cuando el botón queda sin texto o explícitamente requerido. */
+  /** Tooltip opcional sobre el botón */
   tooltip?: string;
-  /** Ancho mínimo (px) para mostrar texto. Default 80. */
-  minWidthForText?: number;
 } & Omit<ButtonProps, "children" | "icon">;
 
-export function Button({
-  children,
-  icon,
-  tooltip,
-  minWidthForText = 80,
-  ...buttonProps
-}: AppButtonProps) {
-  const ref = useRef<HTMLButtonElement>(null);
-  const [showText, setShowText] = useState(true);
+export const Button = forwardRef<HTMLButtonElement, AppButtonProps>(
+  ({ children, icon, tooltip, shape, ...buttonProps }, ref) => {
+    // Si no tiene texto y solo tiene icono, podemos sugerir circle si no se definió shape
+    const resolvedShape = !children && icon && !shape ? "circle" : shape;
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const btn = (
+      <AntButton
+        ref={ref}
+        icon={icon}
+        shape={resolvedShape}
+        {...buttonProps}
+      >
+        {children}
+      </AntButton>
+    );
 
-    const observer = new ResizeObserver(([entry]) => {
-      setShowText(entry.contentRect.width >= minWidthForText);
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [minWidthForText]);
+    if (tooltip) {
+      return <Tooltip title={tooltip}>{btn}</Tooltip>;
+    }
 
-  const shouldShowText = Boolean(children) && showText;
-  const shouldShowTooltip = (!shouldShowText && Boolean(tooltip)) || (!children && Boolean(tooltip));
-
-  const btn = (
-    <AntButton
-      ref={ref}
-      icon={icon}
-      shape={!shouldShowText && icon && !buttonProps.shape ? "circle" : buttonProps.shape}
-      {...buttonProps}
-    >
-      {shouldShowText ? children : null}
-    </AntButton>
-  );
-
-  if (shouldShowTooltip) {
-    return <Tooltip title={tooltip}>{btn}</Tooltip>;
+    return btn;
   }
+);
 
-  return btn;
-}
+Button.displayName = "Button";
