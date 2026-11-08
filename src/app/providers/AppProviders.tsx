@@ -5,7 +5,8 @@ import { QueryProvider } from "./QueryProvider";
 import { ThemeProvider } from "./ThemeProvider";
 import { AntdBridge } from "./AntdBridge";
 //import { AuthInitializer } from "./AuthInitializer";
-//import { SessionWatcher } from "./SessionWatcher";
+import { SessionWatcher } from "./SessionWatcher";
+import { AuthGate } from "./AuthGate";
 
 export const AppProviders = ({ children }: PropsWithChildren) => {
   
@@ -14,11 +15,13 @@ export const AppProviders = ({ children }: PropsWithChildren) => {
     <QueryProvider>
       <ThemeProvider>
         <AntdBridge>
-        {/*<AuthInitializer>
-          <SessionWatcher>*/}
-            {children}
-        {/*  </SessionWatcher>
-        </AuthInitializer>*/}
+          <AuthGate>
+          {/*<AuthInitializer>*/}
+            <SessionWatcher>
+              {children}
+            </SessionWatcher>
+          {/*  </AuthInitializer>*/}
+          </AuthGate>
         </AntdBridge>
       </ThemeProvider>
     </QueryProvider>
