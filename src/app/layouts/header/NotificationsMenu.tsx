@@ -20,11 +20,11 @@ export function NotificationsMenu({ items }: { items: HeaderNotification[] }) {
           type="button"
           {...props}
           aria-label={unread > 0 ? `Notificaciones (${unread} sin leer)` : "Notificaciones"}
-          className="relative grid size-9 place-items-center rounded-control text-muted transition-colors hover:bg-line/50 hover:text-content focus-visible:outline-2 focus-visible:outline-accent"
+          className="relative grid size-9 place-items-center rounded-md text-text-secondary transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft"
         >
           <Bell size={18} />
           {unread > 0 && (
-            <span className="absolute -right-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-semibold text-on-accent">
+            <span className="absolute -right-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-danger px-1 text-[10px] font-semibold text-primary-contrast">
               {unread > 9 ? "9+" : unread}
             </span>
           )}
@@ -34,26 +34,28 @@ export function NotificationsMenu({ items }: { items: HeaderNotification[] }) {
     >
       {({ close }) =>
         items.length === 0 ? (
-          <p className="px-3 py-6 text-center text-sm text-muted">No tienes alertas pendientes.</p>
+          <p className="px-3 py-6 text-center text-sm text-text-secondary">No tienes alertas pendientes.</p>
         ) : (
           <div className="max-h-96 overflow-y-auto">
             {(Object.keys(groups) as NotificationType[]).map((type) => (
               <section key={type} className="py-1">
-                <h3 className="px-3 py-1 text-xs font-medium uppercase tracking-wide text-muted">
+                <h3 className="px-3 py-1 text-xs font-semibold uppercase tracking-wide text-text-muted">
                   {NOTIFICATION_LABELS[type]}
                 </h3>
                 <ul>
                   {groups[type]?.map((n) => {
                     const body = (
                       <>
-                        <span className={`block text-sm ${n.read ? "text-muted" : "font-medium text-content"}`}>{n.title}</span>
-                        {n.description && <span className="block text-xs text-muted">{n.description}</span>}
+                        <span className={`block text-sm ${n.read ? "text-text-secondary" : "font-medium text-foreground"}`}>
+                          {n.title}
+                        </span>
+                        {n.description && <span className="block text-xs text-text-secondary">{n.description}</span>}
                       </>
                     );
                     return (
                       <li key={n.id}>
                         {n.href ? (
-                          <Link to={n.href} onClick={close} className="block rounded-control px-3 py-2 hover:bg-line/50">
+                          <Link to={n.href} onClick={close} className="block rounded-md px-3 py-2 hover:bg-muted">
                             {body}
                           </Link>
                         ) : (

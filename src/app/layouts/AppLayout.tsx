@@ -9,7 +9,7 @@ import { Sidebar } from "./sidebar/Sidebar";
 /** Header arriba; debajo, sidebar + contenido (el contenido es el único que hace scroll). */
 export function AppLayout() {
   return (
-    <div className="flex h-dvh flex-col bg-app text-content">
+    <div className="flex h-dvh flex-col bg-background text-foreground">
       <Header />
       <div className="flex min-h-0 flex-1">
         <Sidebar />

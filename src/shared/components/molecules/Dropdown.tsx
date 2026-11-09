@@ -74,7 +74,7 @@ export function Dropdown({ renderTrigger, children, align = "end", panelClassNam
       {open && (
         <div
           id={panelId}
-          className={`absolute z-50 mt-2 min-w-56 max-w-[calc(100vw-1rem)] rounded-card border border-line bg-surface p-1 shadow-lg ${
+          className={`absolute z-50 mt-2 min-w-56 max-w-[calc(100vw-1rem)] rounded-lg border border-border bg-elevated p-1.5 shadow-2xl ${
             align === "end" ? "right-0" : "left-0"
           } ${panelClassName}`}
         >
@@ -93,15 +93,37 @@ interface DropdownItemProps {
   onClick?: () => void;
   selected?: boolean;
   disabled?: boolean;
+  /** Acción destructiva (ej. cerrar sesión): hover en color de peligro */
+  danger?: boolean;
 }
 
-const itemClass =
-  "flex w-full items-center gap-2 rounded-control px-3 py-2 text-left text-sm text-content transition-colors hover:bg-line/50 focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 aria-[current=true]:bg-accent/10 aria-[current=true]:text-accent";
+const baseItemClass = [
+  "relative flex min-h-control-md w-full items-center gap-2.5 rounded-md px-3 py-1.5 text-left text-sm transition-colors",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft",
+  "disabled:cursor-not-allowed disabled:opacity-50",
+  // Barra indicadora a la izquierda, igual que el sidebar
+  "before:absolute before:-left-1.5 before:bottom-1.5 before:top-1.5 before:w-1 before:rounded-r-full before:bg-primary before:opacity-0 before:transition-opacity",
+  // Seleccionado
+  "aria-[current=true]:bg-primary-soft aria-[current=true]:font-semibold aria-[current=true]:text-primary aria-[current=true]:before:opacity-100",
+].join(" ");
 
-export function DropdownItem({ children, icon, to, onClick, selected, disabled }: DropdownItemProps) {
+const normalClass = "text-text-secondary hover:bg-muted hover:text-foreground";
+const dangerClass = "text-text-secondary hover:bg-danger/10 hover:text-danger";
+
+export function DropdownItem({ children, icon, to, onClick, selected, disabled, danger }: DropdownItemProps) {
+  const itemClass = `${baseItemClass} ${danger ? dangerClass : normalClass}`;
+
   const content = (
     <>
-      {icon && <span className="shrink-0 text-muted">{icon}</span>}
+      {icon && (
+        <span
+          className={`shrink-0 transition-colors ${
+            selected ? "text-primary" : danger ? "text-current" : "text-text-muted"
+          }`}
+        >
+          {icon}
+        </span>
+      )}
       <span className="min-w-0 flex-1 truncate">{children}</span>
     </>
   );
@@ -115,7 +137,13 @@ export function DropdownItem({ children, icon, to, onClick, selected, disabled }
   }
 
   return (
-    <button type="button" onClick={onClick} disabled={disabled} aria-current={selected ? "true" : undefined} className={itemClass}>
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-current={selected ? "true" : undefined}
+      className={itemClass}
+    >
       {content}
     </button>
   );

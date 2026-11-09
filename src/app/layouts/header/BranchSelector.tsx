@@ -6,7 +6,8 @@ import { getErrorMessage } from "@/shared/api/error.handler";
 import { ROUTES } from "@/shared/config/routes.constants";
 import { Dropdown, DropdownItem } from "@/shared/components/molecules/Dropdown";
 
-const chipClass = "flex items-center gap-2 rounded-control border border-line px-3 py-1.5 text-sm";
+const chipClass =
+  "flex h-9 items-center gap-2 rounded-md border border-border bg-background px-3 text-sm text-foreground";
 
 /**
  * 1 sucursal  → etiqueta fija con el nombre.
@@ -25,9 +26,9 @@ export function BranchSelector() {
 
   if (!multiple) {
     return (
-      <div className={`${chipClass} text-content`} title="Sucursal activa">
-        <Building2 size={16} className="text-accent" />
-        <span className="hidden max-w-40 truncate sm:inline">{activeBranch.name}</span>
+      <div className={chipClass} title="Sucursal activa">
+        <Building2 size={16} className="text-primary" />
+        <span className="hidden max-w-40 truncate font-medium sm:inline">{activeBranch.name}</span>
       </div>
     );
   }
@@ -42,22 +43,29 @@ export function BranchSelector() {
           type="button"
           {...props}
           title="Cambiar sucursal"
-          className={`${chipClass} text-content transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-accent`}
+          className={`${chipClass} transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft`}
         >
-          {isPending ? <Loader2 size={16} className="animate-spin" /> : <Building2 size={16} className="text-accent" />}
-          <span className="hidden max-w-40 truncate sm:inline">{activeBranch.name}</span>
-          <ChevronDown size={14} className={`text-muted transition-transform ${open ? "rotate-180" : ""}`} />
+          {isPending ? (
+            <Loader2 size={16} className="animate-spin text-primary" />
+          ) : (
+            <Building2 size={16} className="text-primary" />
+          )}
+          <span className="hidden max-w-40 truncate font-medium sm:inline">{activeBranch.name}</span>
+          <ChevronDown
+            size={14}
+            className={`text-text-muted transition-transform ${open ? "rotate-180" : ""}`}
+          />
         </button>
       )}
     >
       {({ close }) => (
         <div className="max-h-72 overflow-y-auto">
-          <p className="px-3 py-2 text-xs font-medium uppercase tracking-wide text-muted">Sucursal activa</p>
+          <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-text-muted">Sucursal activa</p>
 
-          {isLoading && <div className="mx-3 my-2 h-8 animate-pulse rounded-control bg-line" />}
+          {isLoading && <div className="mx-3 my-2 h-8 animate-pulse rounded-md bg-muted" />}
 
           {error && (
-            <p role="alert" className="px-3 py-2 text-sm text-red-600">
+            <p role="alert" className="px-3 py-2 text-sm text-danger">
               {getErrorMessage(error)}{" "}
               <button className="underline" onClick={() => void refetch()}>
                 Reintentar

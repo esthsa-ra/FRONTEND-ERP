@@ -13,9 +13,15 @@ export function SidebarItem({ item }: { item: NavItem }) {
         end={item.end}
         onClick={closeMobile}
         className={({ isActive }) =>
-          `block truncate rounded-control px-3 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
-            isActive ? "bg-accent/10 font-medium text-accent" : "text-muted hover:bg-line/50 hover:text-content"
-          }`
+          [
+            "relative block h-control-md truncate rounded-md px-3 text-sm leading-[2rem] transition-colors",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft",
+            // Barra indicadora centrada sobre la línea vertical del grupo
+            "before:absolute before:-left-[14.5px] before:bottom-1.5 before:top-1.5 before:w-1 before:rounded-full before:bg-primary before:transition-opacity",
+            isActive
+              ? "bg-primary-soft font-semibold text-primary before:opacity-100"
+              : "text-text-secondary before:opacity-0 hover:bg-muted hover:text-foreground",
+          ].join(" ")
         }
       >
         {item.label}
