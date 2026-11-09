@@ -8,6 +8,11 @@ import { AntdBridge } from "./AntdBridge";
 import { SessionWatcher } from "./SessionWatcher";
 import { AuthGate } from "./AuthGate";
 
+/**
+ * Query → Theme → AuthGate → SessionWatcher → app
+ * Theme va antes que Auth: el loader, el bloqueo y el modal de sesión ya tienen tema.
+ */
+
 export const AppProviders = ({ children }: PropsWithChildren) => {
   
 
