@@ -1,22 +1,43 @@
-import { useCallback } from "react";
-
 import { useUIStore } from "@/shared/store/ui.store";
-import type { UIState } from "@/shared/types/ui.types";
 
 import type { AppearanceState } from "../config/appearance.config";
 
-/**
- * Lectura y escritura de la apariencia. Escribe con setState (no depende del nombre de tus acciones):
- * ui.store persiste en localStorage y ThemeProvider aplica los data-* al <html> al instante.
- */
 export function useAppearance() {
-  const theme = useUIStore((s: UIState) => s.theme);
-  const accent = useUIStore((s: UIState) => s.accent);
-  const radius = useUIStore((s: UIState) => s.radius);
-  const fontSize = useUIStore((s: UIState) => s.fontSize);
+  const theme = useUIStore((state) => state.theme);
+  const accent = useUIStore((state) => state.accent);
+  const radius = useUIStore((state) => state.radius);
+  const fontSize = useUIStore((state) => state.fontSize);
+  const border = useUIStore((state) => state.border);
+  const setTheme = useUIStore((state) => state.setTheme);
+  const setAccent = useUIStore((state) => state.setAccent);
+  const setRadius = useUIStore((state) => state.setRadius);
+  const setFontSize = useUIStore((state) => state.setFontSize);
+  const setBorder = useUIStore((state) => state.setBorder);
+  const resetPreferences = useUIStore((state) => state.resetPreferences);
 
-  const setAppearance = useCallback((patch: Partial<AppearanceState>) => useUIStore.setState(patch as any), []);
-  const reset = useCallback(() => useUIStore.getState().resetPreferences(), []);
+  const setAppearance = (patch: Partial<AppearanceState>) => {
+    if (patch.theme !== undefined) setTheme(patch.theme);
+    if (patch.accent !== undefined) setAccent(patch.accent);
+    if (patch.radius !== undefined) setRadius(patch.radius);
+    if (patch.font !== undefined) setFontSize(patch.font);
+    if (patch.border !== undefined) setBorder(patch.border);
+  };
 
-  return { theme, accent, radius, font: fontSize, setAppearance, reset, isDefault: false };
+  const isDefault =
+    theme === "light" &&
+    accent === "blue" &&
+    radius === "rounded" &&
+    fontSize === "normal" &&
+    border === "subtle";
+
+  return {
+    theme,
+    accent,
+    radius,
+    font: fontSize,
+    border,
+    setAppearance,
+    reset: resetPreferences,
+    isDefault,
+  };
 }

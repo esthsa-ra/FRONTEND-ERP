@@ -1,10 +1,11 @@
-import type { AccentColor, FontSize, RadiusAxis, ThemeMode } from "@/shared/types/ui.types";
+import type { AccentColor, BorderAxis, FontSize, RadiusAxis, ThemeMode } from "@/shared/types/ui.types";
 
 export interface AppearanceState {
   theme: ThemeMode;
   accent: AccentColor;
   radius: RadiusAxis;
   font: FontSize;
+  border: BorderAxis;
 }
 
 /** Valores de "Restablecer". Deben coincidir con los iniciales de ui.store */
@@ -13,6 +14,7 @@ export const DEFAULT_APPEARANCE: AppearanceState = {
   accent: "blue",
   radius: "rounded",
   font: "normal",
+  border: "subtle",
 };
 
 export interface AppearanceOption<T extends string> {
@@ -32,10 +34,28 @@ export const ACCENT_OPTIONS: AppearanceOption<AccentColor>[] = [
   { value: "red", label: "Rojo" },
 ];
 
+export const ACCENT_PREVIEW_COLORS: Record<AccentColor, string> = {
+  blue: "#1366F5",
+  green: "#16A34A",
+  red: "#F71B62",
+};
+
+export const RADIUS_PREVIEW_PX: Record<RadiusAxis, number> = {
+  rounded: 12,
+  "semi-rounded": 6,
+  square: 0,
+};
+
 export const RADIUS_OPTIONS: AppearanceOption<RadiusAxis>[] = [
   { value: "rounded", label: "Redondo", description: "Esquinas redondeadas" },
   { value: "semi-rounded", label: "Semi-redondeado", description: "Bordes moderados" },
   { value: "square", label: "Sin bordes", description: "Esquinas rectas" },
+];
+
+export const BORDER_OPTIONS: AppearanceOption<BorderAxis>[] = [
+  { value: "none", label: "Sin bordes" },
+  { value: "subtle", label: "Suave" },
+  { value: "strong", label: "Marcado" },
 ];
 
 export const FONT_OPTIONS: AppearanceOption<FontSize>[] = [
