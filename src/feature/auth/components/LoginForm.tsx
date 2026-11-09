@@ -11,10 +11,16 @@ interface LoginFormProps {
   errorMessage?: string | null;
 }
 
-// Markup provisional con tokens: se sustituye por tus átomos (Input/Button/FormField) al terminar la Fase 8
-const inputClass =
-  "w-full rounded-control border border-line bg-app px-3 py-2 text-content outline-none transition-colors placeholder:text-muted focus:border-accent";
-const errorClass = "mt-1 text-xs text-red-600";
+function inputClass(hasError: boolean) {
+  return [
+    "h-control-lg w-full rounded-md border bg-surface px-3.5 text-base text-foreground",
+    "placeholder:text-text-muted outline-none transition-all",
+    "focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60",
+    hasError
+      ? "border-danger focus:border-danger focus:ring-danger/20"
+      : "border-border focus:border-primary focus:ring-primary-soft",
+  ].join(" ");
+}
 
 export function LoginForm({ onSubmit, isPending, errorMessage }: LoginFormProps) {
   const [showPassword, setShowPassword] = useState(false);
@@ -30,13 +36,21 @@ export function LoginForm({ onSubmit, isPending, errorMessage }: LoginFormProps)
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
       {errorMessage && (
-        <p role="alert" className="rounded-control border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-600">
+        <div
+          role="alert"
+          className="rounded-md border px-3.5 py-2.5 text-sm"
+          style={{
+            borderColor: "color-mix(in srgb, var(--ui-danger) 40%, transparent)",
+            backgroundColor: "color-mix(in srgb, var(--ui-danger) 10%, transparent)",
+            color: "var(--ui-danger)",
+          }}
+        >
           {errorMessage}
-        </p>
+        </div>
       )}
 
       <div>
-        <label htmlFor="login" className="mb-1 block text-sm font-medium text-content">
+        <label htmlFor="login" className="mb-1.5 block text-sm font-medium text-foreground">
           Usuario o correo
         </label>
         <input
@@ -44,15 +58,21 @@ export function LoginForm({ onSubmit, isPending, errorMessage }: LoginFormProps)
           type="text"
           autoComplete="username"
           autoFocus
+          placeholder="tu.usuario@empresa.com"
           aria-invalid={Boolean(errors.login)}
-          className={inputClass}
+          disabled={isPending}
+          className={inputClass(Boolean(errors.login))}
           {...register("login")}
         />
-        {errors.login && <p className={errorClass}>{errors.login.message}</p>}
+        {errors.login && (
+          <p className="mt-1.5 text-xs" style={{ color: "var(--ui-danger)" }}>
+            {errors.login.message}
+          </p>
+        )}
       </div>
 
       <div>
-        <label htmlFor="password" className="mb-1 block text-sm font-medium text-content">
+        <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-foreground">
           Contraseña
         </label>
         <div className="relative">
@@ -60,29 +80,36 @@ export function LoginForm({ onSubmit, isPending, errorMessage }: LoginFormProps)
             id="password"
             type={showPassword ? "text" : "password"}
             autoComplete="current-password"
+            placeholder="••••••••"
             aria-invalid={Boolean(errors.password)}
-            className={`${inputClass} pr-10`}
+            disabled={isPending}
+            className={`${inputClass(Boolean(errors.password))} pr-11`}
             {...register("password")}
           />
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
             aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-            className="absolute inset-y-0 right-0 grid w-10 place-items-center text-muted hover:text-content"
+            tabIndex={-1}
+            className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-md text-text-muted transition-colors hover:text-foreground"
           >
             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         </div>
-        {errors.password && <p className={errorClass}>{errors.password.message}</p>}
+        {errors.password && (
+          <p className="mt-1.5 text-xs" style={{ color: "var(--ui-danger)" }}>
+            {errors.password.message}
+          </p>
+        )}
       </div>
 
       <button
         type="submit"
         disabled={isPending}
-        className="flex w-full items-center justify-center gap-2 rounded-control bg-accent px-4 py-2 font-medium text-on-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-2 flex h-control-lg w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-base font-semibold text-primary-contrast shadow-sm transition-all hover:shadow-md hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-primary-soft disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isPending && <Loader2 size={16} className="animate-spin" />}
-        {isPending ? "Ingresando…" : "Ingresar"}
+        {isPending ? "Ingresando…" : "Iniciar sesión"}
       </button>
     </form>
   );
