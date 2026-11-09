@@ -22,6 +22,10 @@ export type FontSize    = (typeof FONT_SIZES)[number];
 export type RadiusAxis  = (typeof RADIUS_AXES)[number];
 export type BorderAxis  = (typeof BORDER_AXES)[number];
 
+// Alias para compatibilidad con módulos secundarios
+export type FontScale   = FontSize;
+export type RadiusStyle = RadiusAxis;
+
 /* =========================================================
    3) TIPO DE VALORES: solo los 5 ejes
    Lo consumen:

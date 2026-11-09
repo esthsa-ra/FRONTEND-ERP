@@ -1,18 +1,18 @@
-import type { AccentColor, FontScale, RadiusStyle, ThemeMode } from "@/shared/types/ui.types";
+import type { AccentColor, FontSize, RadiusAxis, ThemeMode } from "@/shared/types/ui.types";
 
 export interface AppearanceState {
   theme: ThemeMode;
   accent: AccentColor;
-  radius: RadiusStyle;
-  font: FontScale;
+  radius: RadiusAxis;
+  font: FontSize;
 }
 
 /** Valores de "Restablecer". Deben coincidir con los iniciales de ui.store */
 export const DEFAULT_APPEARANCE: AppearanceState = {
   theme: "light",
   accent: "blue",
-  radius: "soft",
-  font: "md",
+  radius: "rounded",
+  font: "normal",
 };
 
 export interface AppearanceOption<T extends string> {
@@ -32,17 +32,17 @@ export const ACCENT_OPTIONS: AppearanceOption<AccentColor>[] = [
   { value: "red", label: "Rojo" },
 ];
 
-export const RADIUS_OPTIONS: AppearanceOption<RadiusStyle>[] = [
-  { value: "pill", label: "Circular", description: "Casi circular" },
-  { value: "soft", label: "Semi-redondeado" },
+export const RADIUS_OPTIONS: AppearanceOption<RadiusAxis>[] = [
+  { value: "rounded", label: "Redondo", description: "Esquinas redondeadas" },
+  { value: "semi-rounded", label: "Semi-redondeado", description: "Bordes moderados" },
   { value: "square", label: "Sin bordes", description: "Esquinas rectas" },
 ];
 
-export const FONT_OPTIONS: AppearanceOption<FontScale>[] = [
-  { value: "sm", label: "Pequeña", description: "14 px" },
-  { value: "md", label: "Mediana", description: "16 px" },
-  { value: "lg", label: "Grande", description: "18 px" },
+export const FONT_OPTIONS: AppearanceOption<FontSize>[] = [
+  { value: "small", label: "Pequeña", description: "14 px" },
+  { value: "normal", label: "Mediana", description: "16 px" },
+  { value: "large", label: "Grande", description: "18 px" },
 ];
 
 /** Solo para la muestra "Aa" (los tamaños reales los define tokens.css) */
-export const FONT_PREVIEW_PX: Record<FontScale, number> = { sm: 14, md: 16, lg: 18 };
+export const FONT_PREVIEW_PX: Record<FontSize, number> = { small: 14, normal: 16, large: 18 };

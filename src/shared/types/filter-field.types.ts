@@ -43,6 +43,14 @@ export type FilterField =
   | BooleanFilterField
   | DateRangeFilterField;
 
+// Compatibilidad con componentes legacy
+export type FilterFieldOption = FilterOption;
+export type FilterFieldConfig = FilterField & {
+  id?: string;
+  emptyValue?: string;
+  options?: FilterOption[];
+};
+
 export interface FilterChip {
   id: string;
   label: string;
