@@ -1,3 +1,7 @@
+//src/app/router/routes/organization.routes.tsx
+//funcion organizationRoutes: Define las rutas del módulo de Organización en la aplicación. 
+//Cada ruta está protegida por permisos y muestra un marcador de posición indicando que 
+//la funcionalidad aún no está disponible.
 import type { RouteObject } from "react-router-dom";
 
 import { PERMISSIONS } from "@/feature/auth";

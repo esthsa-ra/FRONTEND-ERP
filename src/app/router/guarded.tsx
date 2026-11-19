@@ -1,3 +1,7 @@
+//src/app/router/guarded.tsx
+//funcion guarded: Componente de orden superior que protege las rutas de la aplicación 
+//basándose en los permisos del usuario. Si el usuario no tiene el permiso requerido, 
+//se le redirige a una página de acceso denegado o se muestra un marcador de posición.  
 import type { ReactNode } from "react";
 
 import type { KnownPermission } from "@/feature/auth";

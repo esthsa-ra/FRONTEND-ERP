@@ -1,3 +1,5 @@
+//src/app/router/router.config.tsx
+//funcion router: Configuración del enrutador de la aplicación utilizando React Router.
 import { lazy } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 

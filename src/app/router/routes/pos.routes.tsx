@@ -1,3 +1,7 @@
+//src/app/router/routes/pos.routes.tsx
+//funcion posRoutes: Define las rutas del módulo de Punto de Venta en la aplicación. 
+//Cada ruta está protegida por permisos y muestra un marcador de posición indicando que 
+//la funcionalidad aún no está disponible.
 import type { RouteObject } from "react-router-dom";
 
 import { PERMISSIONS } from "@/feature/auth";

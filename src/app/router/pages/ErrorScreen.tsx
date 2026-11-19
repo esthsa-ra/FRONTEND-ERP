@@ -1,3 +1,8 @@
+//src/app/router/pages/ErrorScreen.tsx
+//funcion ErrorScreen: Componente de pantalla de error que muestra un código de error, título,
+//  descripción y acciones opcionales. Se utiliza para manejar errores en la aplicación. 
+//Este componente es genérico y puede ser utilizado para diferentes tipos de errores, 
+// como 404 (Not Found), 500 (Internal Server Error), etc.
 import type { ReactNode } from "react";
 
 interface ErrorScreenProps {

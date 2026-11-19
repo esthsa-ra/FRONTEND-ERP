@@ -1,3 +1,6 @@
+//src/app/router/guards/PermissionGuard.tsx
+//funcion: Protege una ruta por permiso. Sin permiso → /403. 
+// Sin children funciona como layout (<Outlet />).
 import type { ReactNode } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 

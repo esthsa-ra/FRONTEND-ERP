@@ -1,3 +1,7 @@
+//src/app/router/routes/inventory.routes.tsx
+//funcion inventoryRoutes: Define las rutas del módulo de Inventario en la aplicación. 
+//Cada ruta está protegida por permisos y muestra un marcador de posición indicando que 
+//la funcionalidad aún no está disponible.
 import type { RouteObject } from "react-router-dom";
 
 import { PERMISSIONS } from "@/feature/auth";

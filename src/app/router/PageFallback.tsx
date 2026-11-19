@@ -1,3 +1,6 @@
+//src/app/router/PageFallback.tsx
+//funcion PageFallback: Componente de fallback para Suspense que se muestra mientras se cargan 
+// las páginas en lazy.
 /** Fallback de Suspense para páginas en lazy. Provisional: usará PageSkeleton de shared/ui (Fase 8). */
 export function PageFallback() {
   return (

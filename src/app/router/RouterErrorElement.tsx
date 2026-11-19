@@ -1,3 +1,7 @@
+//src/app/router/RouterErrorElement.tsx
+//funcion RouterErrorElement: Componente que maneja los errores de enrutamiento en la aplicación. 
+//Muestra un mensaje de error adecuado según el tipo de error (por ejemplo, error de chunk, 404, 
+//y proporciona acciones para recargar la página o ir al inicio.
 import { isRouteErrorResponse, useRouteError } from "react-router-dom";
 
 import { ErrorScreen, primaryButton, secondaryButton } from "./pages/ErrorScreen";

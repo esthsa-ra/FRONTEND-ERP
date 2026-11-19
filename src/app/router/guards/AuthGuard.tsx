@@ -1,3 +1,6 @@
+//src/app/router/guards/AuthGuard.tsx
+//funcion: Exige sesión. Sin sesión → /login (recordando a dónde iba). Con sesión pero sin
+//  acceso → pantalla de bloqueo.
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 
 import { AccessBlockedPage, isBlocked, useViewer } from "@/feature/auth";
