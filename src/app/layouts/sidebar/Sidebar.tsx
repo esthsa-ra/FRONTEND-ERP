@@ -1,3 +1,7 @@
+//src/app/layouts/sidebar/Sidebar.tsx
+//funcion: Componente del sidebar (menú lateral) de la aplicación. 
+// Se adapta a escritorio (columna fija, colapsable a solo iconos)
+//  y móvil (drawer sobre el contenido).
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 

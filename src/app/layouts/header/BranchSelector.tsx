@@ -1,3 +1,7 @@
+//src/app/layouts/header/BranchSelector.tsx
+//funcion: Selector de sucursal activa. Si hay una sola, se muestra como etiqueta. 
+// Si hay varias, se muestra un dropdown para cambiar la sucursal activa.
+
 import { Building2, Check, ChevronDown, Loader2 } from "lucide-react";
 import { useMatches, useNavigate } from "react-router-dom";
 

@@ -1,3 +1,6 @@
+//src/app/layouts/sidebar/SidebarRailGroup.tsx
+//funcion: Componente del grupo de navegación del sidebar en modo "rail" 
+// (sidebar colapsado a solo íconos).
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { NavLink } from "react-router-dom";

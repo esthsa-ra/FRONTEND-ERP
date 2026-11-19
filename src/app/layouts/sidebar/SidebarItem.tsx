@@ -1,3 +1,7 @@
+//src/app/layouts/sidebar/SidebarItem.tsx
+//funcion: Componente del ítem de navegación del sidebar. 
+// Muestra el nombre del ítem y resalta si es la ruta activa. 
+// Al hacer click, navega a la ruta correspondiente y cierra el drawer móvil si está abierto.
 import { NavLink } from "react-router-dom";
 
 import type { NavItem } from "./navigation.config";

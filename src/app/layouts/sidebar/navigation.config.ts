@@ -1,3 +1,6 @@
+//src/app/layouts/sidebar/navigation.config.ts
+//funcion: Configuración del menú lateral (sidebar) de la aplicación, 
+// incluyendo rutas, permisos y estructura de navegación.
 import {
   Boxes,
   ChartColumn,

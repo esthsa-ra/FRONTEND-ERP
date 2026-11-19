@@ -1,3 +1,7 @@
+//src/app/layouts/header/notification.types.ts
+//funcion: Tipos de datos que espera NotificationsMenu. 
+// Cuando exista features/notifications, estos tipos se mudan allá.
+// Deben ser alertas ÚTILES para el trabajo (accionables), no un listado de mensajes.
 /**
  * Forma que espera NotificationsMenu. Cuando exista features/notifications, estos tipos se mudan allá.
  * Deben ser alertas ÚTILES para el trabajo (accionables), no un listado de mensajes.

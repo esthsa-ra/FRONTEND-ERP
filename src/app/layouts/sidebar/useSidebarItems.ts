@@ -1,3 +1,7 @@
+//src/app/layouts/sidebar/useSidebarItems.ts
+//funcion: Hook que filtra los grupos e ítems del menú lateral (sidebar) según 
+// los permisos del usuario logueado. 
+// Un grupo sin ítems visibles desaparece.
 import { useMemo } from "react";
 
 import { useViewer } from "@/feature/auth";

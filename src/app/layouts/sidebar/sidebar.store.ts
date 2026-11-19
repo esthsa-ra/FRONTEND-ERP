@@ -1,3 +1,6 @@
+//src/app/layouts/sidebar/sidebar.store.ts
+//funcion: Estado global del sidebar (collapsed, mobileOpen) usando Zustand y 
+// persistencia en localStorage.
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 

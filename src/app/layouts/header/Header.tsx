@@ -1,3 +1,7 @@
+//src/app/layouts/header/Header.tsx
+//funcion: Componente del header (barra superior) de la aplicación. Contiene el logo, 
+// el selector de sucursal, 
+// el menú de notificaciones y el menú de usuario. Se adapta a móvil y escritorio.
 import { Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import { APP_NAME } from "@/shared/config/app.constants";

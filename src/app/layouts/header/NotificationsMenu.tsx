@@ -1,3 +1,9 @@
+//src/app/layouts/header/NotificationsMenu.tsx
+//funcion: Componente del menú de notificaciones del header. 
+// Muestra un icono de campana con un contador de alertas sin leer.
+// Al hacer click, despliega un dropdown con las alertas agrupadas por tipo. 
+// Cada alerta puede tener un enlace a la pantalla correspondiente.
+
 import { Bell } from "lucide-react";
 import { Link } from "react-router-dom";
 

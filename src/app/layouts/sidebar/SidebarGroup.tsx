@@ -1,3 +1,8 @@
+//src/app/layouts/sidebar/SidebarGroup.tsx
+//funcion: Componente del grupo de navegación del sidebar. 
+// Muestra el ícono y nombre del grupo, y despliega los ítems al hacer click.
+// En modo "rail" (sidebar colapsado a solo íconos), muestra un popover con los ítems.
+
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef } from "react";
 

@@ -1,3 +1,7 @@
+// src/app/layouts/PosLayout.tsx
+//funcion: Layout de pantalla completa (sin sidebar) para el Punto de Venta (Nueva Venta);
+//incluye una barra superior mínima con botón de salida, selector de sucursal y menú de usuario,
+//y renderiza las rutas hijas mediante Outlet con carga diferida (Suspense).
 import { ArrowLeft } from "lucide-react";
 import { Suspense } from "react";
 import { Link, Outlet } from "react-router-dom";

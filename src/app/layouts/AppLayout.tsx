@@ -1,3 +1,8 @@
+//src/app/layouts/AppLayout.tsx
+//funcion: Componente de layout principal de la aplicación. 
+// Contiene el header arriba, y debajo el sidebar a la izquierda y el contenido a la derecha.
+// El contenido es el único que hace scroll.
+
 import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 

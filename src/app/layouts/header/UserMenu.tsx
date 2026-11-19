@@ -1,3 +1,7 @@
+//src/app/layouts/header/UserMenu.tsx
+//funcion: Componente del menú de usuario del header. 
+// Muestra el avatar y nombre del usuario logueado. 
+// Al hacer click, despliega un dropdown con opciones de perfil, preferencias y cerrar sesión.
 import { ChevronDown, LogOut, SlidersHorizontal, User } from "lucide-react";
 
 import { useLogout, useViewer } from "@/feature/auth";
