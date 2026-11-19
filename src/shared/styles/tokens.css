@@ -1,3 +1,5 @@
+/*src/shared/styles/tokens.css*/
+
 /* ==========================================================
    DESIGN TOKENS — Fuente única de verdad del ERP
    data-theme  → light | dark
@@ -146,8 +148,8 @@
 }
 
 :root[data-border="none"] {
-  --ui-border-width: 0px;
-  --ui-border-style: none;
+  --ui-border-width: 1px;
+  --ui-border-style: solid;
   --ui-border-color: transparent;
 }
 

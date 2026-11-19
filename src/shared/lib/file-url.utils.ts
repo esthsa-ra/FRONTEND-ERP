@@ -1,3 +1,8 @@
+//src/shared/lib/file-url.utils.ts
+//funcion file-url.utils: Proporciona funciones utilitarias para manejar URLs de archivos en la aplicación. 
+//Incluye funciones para resolver rutas de archivos relativas a URLs absolutas, facilitando el acceso a recursos 
+//almacenados en el backend o en ubicaciones externas.
+
 const ABSOLUTE_URL = /^(https?:|data:|blob:)/i;
 
 function getFilesBase(): string {

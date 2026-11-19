@@ -1,3 +1,9 @@
+//src/shared/config/session.constants.ts
+//funcion session.constants: Define constantes relacionadas con la gestión de sesiones en la 
+//aplicación, incluyendo el tiempo máximo de inactividad antes de cerrar la sesión, el tiempo 
+//de advertencia antes del vencimiento de la sesión, el intervalo de verificación de la sesión 
+//y el tiempo de espera para evitar escribir en localStorage en cada petición.
+
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 

@@ -1,3 +1,8 @@
+//src/shared/types/filter-field.types.ts
+//funcion filter-field.types: Define tipos y estructuras de datos para campos de filtro en la aplicación. 
+//Incluye definiciones para diferentes tipos de campos de filtro, opciones de filtro y chips de filtro, 
+//facilitando la creación y gestión de filtros en la interfaz de usuario.
+
 /** Valores escalares: se pueden guardar en la URL (useUrlState) */
 export type FilterValue = string | number | boolean | undefined;
 

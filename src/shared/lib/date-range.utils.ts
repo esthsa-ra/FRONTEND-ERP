@@ -1,3 +1,8 @@
+//src/shared/lib/date-range.utils.ts
+//funcion date-range.utils: Proporciona funciones utilitarias para manejar rangos de fechas en la aplicación. 
+//Incluye funciones para obtener rangos de fechas predefinidos, validar rangos de fechas y convertir rangos 
+//de fechas a parámetros de solicitud específicos para su uso en llamadas a la API.
+
 import dayjs from "dayjs";
 
 import type { RequestParams } from "@/shared/api/api.types";

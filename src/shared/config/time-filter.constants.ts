@@ -1,3 +1,7 @@
+//src/shared/config/time-filter.constants.ts
+//funcion time-filter.constants: Define constantes y tipos relacionados con los filtros de tiempo 
+//en la aplicación, incluyendo presets de fechas y opciones de selección de rangos de fechas.
+
 export type DatePreset =
   | "today"
   | "yesterday"

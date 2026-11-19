@@ -1,3 +1,8 @@
+//src/shared/lib/file-download.utils.ts
+//funcion file-download.utils: Proporciona funciones utilitarias para manejar descargas de archivos en la aplicación. 
+//Incluye funciones para guardar blobs como archivos, extraer nombres de archivos de encabezados de respuesta y 
+//formatear tamaños de archivos para su visualización.
+
 export function saveBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");

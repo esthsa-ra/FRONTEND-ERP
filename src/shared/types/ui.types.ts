@@ -1,3 +1,6 @@
+//src/shared/types/ui.types.ts
+//funcion ui.types: Define tipos y estructuras de datos para la configuración de la interfaz de usuario en la aplicación.
+
 /* =========================================================
    1) FUENTE ÚNICA DE VERDAD (runtime)
    Los arrays viven aquí y se exportan tal cual.

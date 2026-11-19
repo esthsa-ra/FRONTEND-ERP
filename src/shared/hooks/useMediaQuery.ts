@@ -1,3 +1,8 @@
+//src/shared/hooks/useMediaQuery.ts
+//funcion useMediaQuery: Proporciona un hook personalizado para manejar consultas de medios 
+//(media queries) en React. Permite detectar cambios en el tamaño de la ventana y actualizar 
+//el estado del componente en consecuencia, facilitando la creación de interfaces responsivas.
+
 import { useCallback, useSyncExternalStore } from "react";
 
 export function useMediaQuery(query: string): boolean {

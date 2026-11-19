@@ -1,3 +1,7 @@
+//src/shared/api/api.types.ts
+//funcion api.types: Define los tipos y estructuras de datos utilizados en las solicitudes y respuestas 
+//de la API, incluyendo parámetros de solicitud, envoltorios de respuesta, paginación y manejo de errores.
+
 export type RequestParamValue =
   | string
   | number

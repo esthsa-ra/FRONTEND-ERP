@@ -1,3 +1,9 @@
+//src/shared/lib/notify.ts
+//funcion notify: Proporciona funciones utilitarias para manejar notificaciones en la aplicación. 
+//Incluye tipos y funciones para registrar controladores de notificación, emitir notificaciones y 
+//gestionar colas de notificaciones, facilitando la integración de mensajes de éxito, error, advertencia 
+//e información en la interfaz de usuario.
+
 /**
  * Notificaciones usables FUERA de React (interceptores, servicios, utilidades).
  * No importa antd: app/providers/AntdBridge.tsx registra el "driver" real.

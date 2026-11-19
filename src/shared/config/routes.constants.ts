@@ -1,3 +1,9 @@
+//src/shared/config/routes.constants.ts
+//funcion routes.constants: Define las rutas de la aplicación como una única fuente de verdad. 
+//Incluye rutas para diferentes módulos y funcionalidades, y proporciona una función buildPath() 
+//para construir rutas dinámicas con parámetros.
+
+
 /**
  * Única fuente de verdad de los paths.
  * Lo usan: router, sidebar (navigation.config), breadcrumbs y enlaces entre módulos.

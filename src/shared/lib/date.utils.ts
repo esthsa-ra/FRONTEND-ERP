@@ -1,3 +1,7 @@
+//src/shared/lib/date.utils.ts
+//funcion date.utils: Proporciona funciones utilitarias para manejar fechas en la aplicación. 
+//Incluye funciones para analizar, formatear y convertir fechas a formatos específicos para su uso en la API.
+
 import dayjs, { type Dayjs } from "dayjs";
 import "dayjs/locale/es";
 

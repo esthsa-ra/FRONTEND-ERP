@@ -1,3 +1,9 @@
+//src/shared/hooks/useFilterController.ts
+//funcion useFilterController: Proporciona un hook personalizado para manejar la lógica de 
+//filtros en la aplicación. Permite gestionar valores de filtros, chips de filtros, cambios 
+//pendientes y acciones como aplicar, descartar y limpiar filtros. Facilita la integración de 
+//filtros en componentes de interfaz de usuario.
+
 import { useCallback, useMemo, useState } from "react";
 
 import { formatDate } from "@/shared/lib/date.utils";

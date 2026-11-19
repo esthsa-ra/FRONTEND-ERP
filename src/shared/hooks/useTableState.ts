@@ -1,3 +1,9 @@
+//src/shared/hooks/useTableState.ts
+//funcion useTableState: Proporciona un hook personalizado para manejar el estado de una tabla 
+//en la aplicación. Permite gestionar la búsqueda, paginación, ordenamiento y filtros de la 
+//tabla, sincronizando estos estados con la URL. Facilita la integración de tablas en componentes 
+//de interfaz de usuario y mejora la experiencia del usuario al mantener el estado de la tabla 
+//entre navegaciones.
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import type { RequestParams } from "@/shared/api/api.types";

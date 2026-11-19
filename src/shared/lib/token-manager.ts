@@ -1,3 +1,8 @@
+//src/shared/lib/token-manager.ts
+//funcion token-manager: Proporciona funciones utilitarias para manejar tokens de autenticación y la actividad de sesión en la aplicación. 
+//Incluye funciones para obtener, establecer y eliminar tokens, así como para rastrear la actividad del usuario y determinar 
+//si la sesión ha expirado, facilitando la gestión de la autenticación y la seguridad de la aplicación.
+
 import {
   SESSION_ACTIVITY_THROTTLE_MS,
   SESSION_MAX_INACTIVITY_MS,

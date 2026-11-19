@@ -1,3 +1,9 @@
+//src/shared/api/http.service.ts
+//funcion http.service: Proporciona un servicio HTTP que utiliza Axios para realizar solicitudes 
+//a la API. Incluye métodos para realizar solicitudes GET, POST, PUT, PATCH y DELETE, así como 
+//métodos para manejar respuestas paginadas, subir archivos y descargar archivos. Normaliza las 
+//respuestas y errores de la API para un manejo consistente en toda la aplicación.
+
 import axios, { type AxiosRequestConfig } from "axios";
 
 import type {

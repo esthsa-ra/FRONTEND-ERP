@@ -1,3 +1,8 @@
+//src/shared/api/http-client.ts
+//funcion http-client: Configura un cliente HTTP utilizando Axios para interactuar con la API. 
+//Incluye interceptores para manejar la autenticación, expiración de sesión y errores de respuesta. 
+//Proporciona una función para configurar los interceptores con los manejadores necesarios.
+
 import axios, { type AxiosError } from "axios";
 
 import { ApiError } from "./error.handler";

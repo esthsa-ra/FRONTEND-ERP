@@ -1,3 +1,6 @@
+//src/shared/store/ui.store.ts
+//funcion ui.store: Proporciona un store de Zustand para manejar el estado de la interfaz de usuario en la aplicación.
+
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 

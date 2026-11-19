@@ -1,3 +1,8 @@
+//src/shared/hooks/useUrlState.ts
+//funcion useUrlState: Proporciona un hook personalizado para manejar el estado sincronizado con la URL en React. 
+//Permite gestionar valores de estado que se reflejan en los parámetros de búsqueda de la URL,
+//facilitando la navegación y el mantenimiento del estado de la aplicación entre diferentes vistas.
+
 import { useCallback, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 

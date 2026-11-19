@@ -1,3 +1,8 @@
+//src/shared/api/error.handler.ts
+//funcion error.handler: Proporciona utilidades para manejar errores de la API, incluyendo la 
+//normalización de errores, extracción de mensajes seguros para el usuario y manejo de errores 
+//de validación. Convierte cualquier error en un ApiError con un mensaje seguro para mostrar al usuario.
+
 import axios from "axios";
 
 import type { FieldErrors } from "./api.types";
