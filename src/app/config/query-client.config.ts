@@ -1,3 +1,9 @@
+// src/app/config/query-client.config.ts
+// funcion: Configura el cliente global de React Query definiendo los tiempos de caché (3 min frescos,
+//          7 min en memoria), desactivando recargas al cambiar de pestaña y estableciendo hasta 2
+//          reintentos solo en fallos de servidor, timeouts (408) o límite de peticiones (429),
+//          sin reintentar envíos de datos (mutations).
+
 import { QueryClient } from "@tanstack/react-query";
 
 import { isApiError } from "@/shared/api/error.handler";

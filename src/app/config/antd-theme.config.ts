@@ -1,3 +1,5 @@
+//src/app/config/antd-theme.config.ts
+//funcion: DEFINIR EL TEMA DE ANT DESIGN SEGUN LAS PREFERENCIAS DEL USUARIO
 import type { ThemeConfig } from "antd";
 
 import type {

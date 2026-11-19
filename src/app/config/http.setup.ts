@@ -1,3 +1,8 @@
+// src/app/config/http.setup.ts
+// funcion: Configura los interceptores del cliente HTTP inyectando el token de autenticación,
+//          validando expiración, registrando actividad del usuario y gestionando el cierre
+//          de sesión único con limpieza de memoria y redirección a /login ante errores 401.
+
 import { setupHttpInterceptors, type UnauthorizedReason } from "@/shared/api/http-client";
 import { ROUTES } from "@/shared/config/routes.constants";
 import { tokenManager } from "@/shared/lib/token-manager";

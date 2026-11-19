@@ -1,4 +1,9 @@
 // src/shared/hooks/useCssTokens.ts
+// funcion: Hook reactivo que observa cambios en los atributos de tema del DOM (data-theme, data-accent,
+//          data-radius, data-font) mediante MutationObserver y extrae los valores computados reales
+//          de las variables CSS y el fontSize raíz, manteniendo a CSS como única fuente de verdad
+//          para sincronizar la configuración de Ant Design.
+
 import { useMemo, useSyncExternalStore } from "react";
 
 /** Variables de tokens.css que antd necesita conocer */
@@ -40,3 +45,4 @@ export function useCssTokens(): CssTokens {
   const snapshot = useSyncExternalStore(subscribe, getSnapshot);
   return useMemo(() => JSON.parse(snapshot) as CssTokens, [snapshot]);
 }
+
