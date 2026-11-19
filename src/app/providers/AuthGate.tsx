@@ -1,5 +1,6 @@
 //src/app/providers/AuthGate.tsx
-//Su función es comprobar si el usuario tiene una sesión válida antes de mostrar el ERP.
+//Su función es comprobar si el usuario tiene una sesión válida antes de mostrar el ERP 
+// Si el usuario tiene un token, espera a que se cargue la sesión (useViewer) antes de renderizar los hijos.
 import { useState, type ReactNode } from "react";
 
 import { endSession, useViewer } from "@/feature/auth";

@@ -1,3 +1,7 @@
+//src/app/providers/AppProviders.tsx
+//funcion: Proveedor de contexto de la aplicación. 
+// Contiene QueryProvider, ThemeProvider, AntdBridge, AuthGate y SessionWatcher.
+
 import type { PropsWithChildren } from "react";
 
 

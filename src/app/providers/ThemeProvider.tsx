@@ -1,3 +1,12 @@
+//src/app/providers/ThemeProvider.tsx
+//funcion: Centraliza la configuración visual de Ant Design.
+// Responsabilidades:
+//  - Lee las 5 preferencias del store.
+//  - Genera el ThemeConfig de Ant Design mediante buildAntTheme().
+//  - Envuelve al árbol con ConfigProvider.
+//
+// Los atributos data-* en <html> se sincronizan desde
+// applyToDOM() en ui.store.ts (no se duplican aquí).
 import { useMemo, type PropsWithChildren } from "react";
 
 import { ConfigProvider } from "antd";

@@ -1,3 +1,7 @@
+//src/app/providers/AntdBridge.tsx
+//funcion: Conecta shared/lib/notify con message/notification de antd.
+// Debe estar DENTRO de <App> de antd para heredar el tema.
+
 import { App as AntApp } from "antd";
 import { useEffect, type ReactNode } from "react";
 

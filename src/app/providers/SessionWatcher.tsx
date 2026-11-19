@@ -1,3 +1,7 @@
+//src/app/providers/SessionWatcher.tsx
+//funcion: Vigila la inactividad. La actividad se registra con cada petición API (ver http.setup).
+// Como el reloj vive en localStorage, si otra pestaña continúa la sesión, esta se entera sola.
+
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import { endSession, useLogout, useViewer } from "@/feature/auth";

@@ -1,3 +1,6 @@
+//src/app/providers/SessionExpirationModal.tsx
+//funcion: Modal de aviso de expiración de sesión. 
+// Se monta solo mientras el aviso está abierto; lleva su propia cuenta regresiva de 1 s.
 import { Modal } from "antd";
 import { useEffect, useState } from "react";
 
