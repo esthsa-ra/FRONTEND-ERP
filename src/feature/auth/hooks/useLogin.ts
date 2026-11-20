@@ -1,3 +1,6 @@
+//src/feature/auth/hooks/useLogin.ts
+//funcion : Este hook maneja el proceso de inicio de sesión, incluyendo la autenticación del usuario, la obtención de su información y la evaluación de sus permisos.
+// Proporciona un mecanismo para redirigir al usuario a la página adecuada según su estado de acceso y sucursal seleccionada.
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";

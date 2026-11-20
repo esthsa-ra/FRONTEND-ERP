@@ -1,3 +1,9 @@
+//src/feature/auth/services/auth.service.ts
+//funcion : Este servicio proporciona funciones para manejar la autenticación del usuario, incluyendo inicio de sesión, 
+// obtención de información del usuario autenticado, cierre de sesión, cambio de sucursal activa y obtención de opciones 
+// de sucursal. Facilita la comunicación con el backend y la adaptación de los datos recibidos a un formato utilizable 
+// en la aplicación frontend.
+
 import { httpService } from "@/shared/api/http.service";
 
 import {

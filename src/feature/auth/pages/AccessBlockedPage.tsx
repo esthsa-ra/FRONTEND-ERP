@@ -1,3 +1,8 @@
+//src/feature/auth/pages/AccessBlockedPage.tsx
+//funcion : Este componente representa la pantalla de bloqueo de acceso, que se muestra cuando un usuario autenticado 
+// no tiene permisos suficientes para operar en la aplicación. Proporciona información sobre el estado de bloqueo y 
+// permite al usuario cerrar sesión.
+
 import { ShieldAlert } from "lucide-react";
 
 import { useLogout } from "../hooks/useLogout";

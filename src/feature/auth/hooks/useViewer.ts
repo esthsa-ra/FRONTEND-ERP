@@ -1,3 +1,7 @@
+//src/feature/auth/hooks/useViewer.ts
+//funcion : Este hook proporciona un punto de entrada único para acceder a la información del usuario autenticado, 
+// incluyendo sus datos, sucursal activa, roles y permisos. Facilita la gestión de la autenticación y autorización 
+// en la aplicación frontend.
 import { useCallback, useMemo } from "react";
 
 import type { KnownPermission } from "../config/permissions.constants";

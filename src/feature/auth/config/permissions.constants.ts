@@ -1,3 +1,7 @@
+//src/feature/auth/config/permissions.constants.ts
+//funcion : Este archivo define los permisos conocidos que el backend devuelve en /auth/me → permisos[].
+// Estos permisos se utilizan para controlar la visibilidad de los elementos de la interfaz de usuario y la autorización
+// en el frontend.
 /** Nombres EXACTOS que devuelve el backend en /auth/me → permisos[] */
 export const PERMISSIONS = {
   personas: {

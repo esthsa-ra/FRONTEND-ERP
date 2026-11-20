@@ -1,3 +1,6 @@
+//src/feature/auth/components/LoginFooter.tsx
+//funcion : Este componente muestra el pie de página en la pantalla de inicio de sesión, incluyendo el nombre de la aplicación,
+//el año actual y la versión de la aplicación.
 import { APP_NAME } from "@/shared/config/app.constants";
 
 const APP_VERSION = "v1.0.0";

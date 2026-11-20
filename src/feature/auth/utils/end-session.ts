@@ -1,3 +1,7 @@
+//src/feature/auth/utils/end-session.ts
+//funcion : Este archivo contiene la función endSession, que maneja el proceso de cierre de sesión del usuario, 
+// incluyendo la limpieza del estado local y la redirección a la página de inicio de sesión. 
+// Garantiza que la sesión se termine de manera segura y consistente en toda la aplicación.
 import { ROUTES } from "@/shared/config/routes.constants";
 import { tokenManager, type LogoutReason } from "@/shared/lib/token-manager";
 

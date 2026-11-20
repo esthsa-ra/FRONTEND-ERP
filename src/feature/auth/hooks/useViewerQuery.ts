@@ -1,3 +1,7 @@
+//src/feature/auth/hooks/useViewerQuery.ts
+//funcion : Este hook proporciona una consulta para obtener la información del usuario autenticado desde el backend, 
+// incluyendo sus datos, sucursal activa, roles y permisos. Facilita la gestión de la autenticación y autorización 
+// en la aplicación frontend.
 import { queryOptions, useQuery } from "@tanstack/react-query";
 
 import { authService } from "../services/auth.service";

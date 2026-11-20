@@ -1,3 +1,6 @@
+//src/feature/auth/components/LoginHeader.tsx
+//funcion : Este componente muestra el encabezado en la pantalla de inicio de sesión, incluyendo el logotipo y un 
+// mensaje de bienvenida.
 import { APP_NAME } from "@/shared/config/app.constants";
 
 export function LoginHeader() {

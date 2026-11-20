@@ -1,3 +1,8 @@
+//src/feature/auth/pages/SelectBranchPage.tsx
+//funcion : Este componente representa la página de selección de sucursal, que se muestra cuando un usuario autenticado 
+// no tiene una sucursal activa pero tiene varias sucursales asignadas. Permite al usuario elegir la sucursal en la que 
+// desea trabajar y maneja la transición a la sucursal seleccionada.
+
 import { Building2, Loader2 } from "lucide-react";
 import { Navigate } from "react-router-dom";
 

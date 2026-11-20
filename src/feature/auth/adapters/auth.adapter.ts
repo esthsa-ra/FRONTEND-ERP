@@ -1,3 +1,6 @@
+//src/feature/auth/adapters/auth.adapter.ts
+//funcion : Este archivo contiene funciones para adaptar los datos de la API a los tipos internos de la aplicación, 
+// específicamente para la autenticación y gestión de usuarios y sucursales.
 import { ApiError } from "@/shared/api/error.handler";
 import { resolveFileUrl } from "@/shared/lib/file-url.utils";
 

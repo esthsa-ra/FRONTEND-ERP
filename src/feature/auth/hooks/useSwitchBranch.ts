@@ -1,3 +1,7 @@
+//src/feature/auth/hooks/useSwitchBranch.ts
+//funcion : Este hook maneja el proceso de cambio de sucursal activa para el usuario autenticado, incluyendo la actualización 
+// del contexto del usuario y la limpieza de los datos cacheados de la sucursal anterior.
+// Proporciona un mecanismo para cambiar la sucursal activa y notificar al usuario sobre el cambio.
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { notify } from "@/shared/lib/notify";

@@ -1,3 +1,7 @@
+//src/feature/auth/components/PermissionGate.tsx
+//funcion : Este componente controla la visibilidad de los elementos de la interfaz de usuario según los permisos del usuario.
+// Permite mostrar u ocultar contenido basado en permisos específicos, proporcionando una capa de control de acceso 
+// en el frontend.
 import type { ReactNode } from "react";
 
 import type { KnownPermission } from "../config/permissions.constants";

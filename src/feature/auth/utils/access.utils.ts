@@ -1,3 +1,8 @@
+//src/feature/auth/utils/access.utils.ts
+//funcion : Este archivo contiene utilidades para evaluar el acceso del usuario autenticado al sistema, 
+// incluyendo la verificación de su estado, sucursales asignadas y permisos. Proporciona funciones para determinar 
+// si un usuario puede acceder al sistema y para generar mensajes de error apropiados en caso de bloqueo de acceso.
+
 import type { Viewer } from "../types/auth.types";
 
 export type AccessStatus = "ok" | "needs-branch" | "inactive" | "no-branches" | "no-permissions";

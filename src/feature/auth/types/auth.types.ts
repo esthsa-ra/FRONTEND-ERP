@@ -1,3 +1,8 @@
+//src/feature/auth/types/auth.types.ts
+//funcion : Este archivo define los tipos de datos utilizados en la gestión de autenticación y autorización del usuario, 
+// incluyendo la representación de usuarios, sucursales, roles y permisos. Facilita la tipificación y el manejo de datos 
+// relacionados con la autenticación en la aplicación frontend.
+
 /* ════════ Formato del backend (Laravel) — solo lo conocen types y adapters ════════ */
 
 export interface ApiPerson {

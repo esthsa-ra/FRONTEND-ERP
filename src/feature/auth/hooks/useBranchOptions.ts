@@ -1,3 +1,6 @@
+//src/feature/auth/hooks/useBranchOptions.ts
+//funcion : Este hook proporciona opciones de sucursales disponibles para el usuario actual, filtradas según los permisos y la sucursal activa.
+// Se utiliza para manejar la selección de sucursales en la interfaz de usuario, asegurando que solo se muestren las sucursales a las que el usuario tiene acceso.
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 

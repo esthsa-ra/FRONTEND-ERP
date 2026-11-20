@@ -1,3 +1,7 @@
+//src/feature/auth/config/auth.endpoints.ts
+//funcion : Este archivo define las rutas de los endpoints de autenticación utilizados en la aplicación, 
+// incluyendo inicio de sesión, cierre de sesión y gestión de sucursales.
+
 /**
  * ⚠ SUPUESTOS: aún no tengo la lista real de rutas de /auth.
  * Corrígelas SOLO aquí; nada más del proyecto las repite.

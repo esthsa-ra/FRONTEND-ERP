@@ -1,3 +1,8 @@
+//src/feature/auth/pages/LoginPage.tsx
+//funcion : Este componente representa la página de inicio de sesión, que permite a los usuarios autenticarse en la aplicación.
+// Maneja la presentación del formulario de inicio de sesión, la visualización de mensajes de error y el redireccionamiento 
+// después de un inicio de sesión exitoso.
+
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import { Info } from "lucide-react";

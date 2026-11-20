@@ -1,3 +1,6 @@
+//src/feature/auth/components/LoginForm.tsx
+//funcion : Este componente representa el formulario de inicio de sesión, manejando la entrada del usuario y la validación de
+//los datos.
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { useState } from "react";
