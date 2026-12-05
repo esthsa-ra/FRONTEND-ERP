@@ -1,5 +1,6 @@
 import React from "react";
 import { Skeleton } from "@/shared/components/atoms/Skeleton";
+import { DataTableSkeleton } from "./DataTableSkeleton";
 
 export const TableSkeleton: React.FC<{ rows?: number }> = ({ rows = 5 }) => {
   return (
@@ -38,6 +39,111 @@ export const CardSkeleton: React.FC<{ count?: number }> = ({ count = 4 }) => {
   );
 };
 
+export interface ListPageSkeletonProps {
+  showStats?: boolean;
+  showToolbar?: boolean;
+  showSearch?: boolean;
+  showFilters?: boolean;
+  showBreadcrumbs?: boolean;
+  showHeaderActions?: boolean;
+  showPagination?: boolean;
+  showRefresh?: boolean;
+  statCount?: number;
+  tableColumns?: number;
+  tableColumnWidths?: readonly (number | string | undefined)[];
+  tableRows?: number;
+  tableSelectable?: boolean;
+}
+
+/** Estructura de carga inicial de una página de listado. */
+export const ListPageSkeleton: React.FC<ListPageSkeletonProps> = ({
+  showStats = false,
+  showToolbar = true,
+  showSearch = true,
+  showFilters = false,
+  showBreadcrumbs = true,
+  showHeaderActions = true,
+  showPagination = true,
+  showRefresh = true,
+  statCount = 4,
+  tableColumns = 5,
+  tableColumnWidths,
+  tableRows = 5,
+  tableSelectable = false,
+}) => (
+  <div className="w-full space-y-4 md:space-y-5" aria-busy="true">
+    {showBreadcrumbs && (
+      <div className="flex items-center gap-2">
+        <Skeleton.Input active size="small" style={{ width: 72 }} />
+        <Skeleton.Input active size="small" style={{ width: 88 }} />
+        <Skeleton.Input active size="small" style={{ width: 64 }} />
+      </div>
+    )}
+
+    <header className="flex flex-col gap-4 pb-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0 space-y-2">
+        <Skeleton.Input active size="large" style={{ width: "min(360px, 70vw)" }} />
+        <Skeleton.Input active style={{ width: "min(480px, 80vw)" }} />
+      </div>
+      {showHeaderActions && (
+        <div className="flex shrink-0 items-center gap-2">
+          <Skeleton.Button active />
+          <Skeleton.Button active />
+        </div>
+      )}
+    </header>
+
+    {showStats && <CardSkeleton count={statCount} />}
+
+    {showToolbar && (
+      <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          {showSearch && (
+            <Skeleton.Input
+              active
+              size="large"
+              style={{ width: "min(288px, 100%)" }}
+            />
+          )}
+          <Skeleton.Input active size="small" style={{ width: 164 }} />
+        </div>
+        <div className="flex shrink-0 items-center justify-end gap-2">
+          {showFilters && <Skeleton.Button active size="small" />}
+          {showRefresh && <Skeleton.Button active size="small" />}
+        </div>
+      </div>
+    )}
+
+    {showFilters && (
+      <div className="flex flex-wrap gap-2">
+        <Skeleton.Input active size="small" style={{ width: 104 }} />
+        <Skeleton.Input active size="small" style={{ width: 128 }} />
+      </div>
+    )}
+
+    <DataTableSkeleton
+      columns={tableColumns}
+      columnWidths={tableColumnWidths}
+      rows={tableRows}
+      selectable={tableSelectable}
+    />
+
+    {showPagination && (
+      <div className="flex flex-col items-center justify-between gap-3 pt-2 sm:flex-row">
+        <div className="flex items-center gap-3">
+          <Skeleton.Input active size="small" style={{ width: 80 }} />
+          <Skeleton.Input active size="small" style={{ width: 112 }} />
+        </div>
+        <div className="flex items-center gap-1">
+          {Array.from({ length: 5 }, (_, index) => (
+            <Skeleton.Button key={index} active size="small" />
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+);
+
 export const FormSkeleton: React.FC<{ fields?: number }> = ({ fields = 4 }) => {
   return (
     <div className="space-y-4 w-full">
@@ -59,5 +165,6 @@ export const AppSkeleton = {
   Table: TableSkeleton,
   Card: CardSkeleton,
   Form: FormSkeleton,
+  ListPage: ListPageSkeleton,
 };
 

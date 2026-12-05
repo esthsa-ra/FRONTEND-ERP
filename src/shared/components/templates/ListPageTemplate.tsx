@@ -8,8 +8,12 @@ import {
   type DataTablePaginationProps,
   type DataTableProps,
 } from "@/shared/components/organisms/DataTable";
+import { AppSkeleton } from "@/shared/components/molecules/feedback/AppSkeleton";
+import {
+  DEFAULT_LOADING_DELAY_MS,
+  DelayedFallback,
+} from "@/shared/components/molecules/feedback/DelayedFallback";
 import { ErrorState, type ErrorStateProps } from "@/shared/components/molecules/feedback/ErrorState";
-import { TableSkeleton } from "@/shared/components/molecules/feedback/AppSkeleton";
 
 export interface ListPageTemplateProps<T extends object> {
   /** Configuración del encabezado de página */
@@ -36,6 +40,9 @@ export interface ListPageTemplateProps<T extends object> {
   /** Estado de carga global */
   loading?: boolean;
 
+  /** Tiempo de espera antes de mostrar el skeleton de carga inicial o de tabla. */
+  loadingDelay?: number;
+
   /** Modales, cajones u otros elementos complementarios */
   children?: React.ReactNode;
 
@@ -51,6 +58,7 @@ export function ListPageTemplate<T extends object>({
   pagination,
   error,
   loading = false,
+  loadingDelay = DEFAULT_LOADING_DELAY_MS,
   children,
   className = "",
 }: ListPageTemplateProps<T>) {
@@ -60,40 +68,61 @@ export function ListPageTemplate<T extends object>({
         mode: pagination.mode ?? "server",
       }
     : undefined;
+  const isInitialLoading = Boolean(
+    !error && (loading || table.loading) && table.data.length === 0,
+  );
 
   return (
     <div className={`space-y-4 md:space-y-5 w-full ${className}`}>
-      {/* 1. Encabezado de dos zonas (Título/Breadcrumbs y Acciones principales) */}
-      <PageHeader {...header} />
+      <DelayedFallback
+        active={isInitialLoading}
+        delay={loadingDelay}
+        contentClassName="space-y-4 md:space-y-5"
+        fallback={
+          <AppSkeleton.ListPage
+            showStats={Boolean(stats?.cards.length)}
+            statCount={stats?.cards.length}
+            showToolbar={Boolean(toolbar || filters)}
+            showSearch={Boolean(toolbar?.onSearchChange)}
+            showFilters={Boolean(filters)}
+            showBreadcrumbs={Boolean(header.breadcrumbs?.length)}
+            showHeaderActions={Boolean(
+              header.actions || header.actionsList?.length,
+            )}
+            showPagination={Boolean(pagination)}
+            showRefresh={Boolean(toolbar?.onRefresh)}
+            tableColumns={table.columns.length}
+            tableColumnWidths={table.columns.map((column) => column.width)}
+            tableRows={Math.min(pagination?.pageSize ?? 5, 6)}
+            tableSelectable={table.selectable}
+          />
+        }
+      >
+        {/* El contenido real permanece montado y visible durante el retraso. */}
+        <PageHeader {...header} />
 
-      {/* 2. Tarjetas de métricas / KPI opcionales */}
-      {stats && (
-        <StatCardGrid {...stats} loading={loading && stats.loading !== false} />
-      )}
+        {stats && <StatCardGrid {...stats} />}
 
-      {/* 3. Búsqueda, filtros activos y controles desplegables antes de la tabla */}
-      {filters ? (
-        <FilterPanel {...filters} toolbar={toolbar} />
-      ) : (
-        toolbar && <Toolbar {...toolbar} />
-      )}
+        {filters ? (
+          <FilterPanel {...filters} toolbar={toolbar} />
+        ) : (
+          toolbar && <Toolbar {...toolbar} />
+        )}
 
-      {/* 4. Contenido Principal: Error, Loading o Tabla de Datos */}
-      {error ? (
-        <div className="p-8 bg-[var(--ui-bg-surface)] rounded-[var(--ui-radius-lg)] ui-border shadow-xs">
-          <ErrorState {...error} />
-        </div>
-      ) : loading && (!table.data || table.data.length === 0) ? (
-        <TableSkeleton rows={5} />
-      ) : (
-        <DataTable<T>
-          {...table}
-          pagination={paginationConfig}
-          loading={loading || table.loading}
-        />
-      )}
+        {error ? (
+          <div className="p-8 bg-[var(--ui-bg-surface)] rounded-[var(--ui-radius-lg)] ui-border shadow-xs">
+            <ErrorState {...error} />
+          </div>
+        ) : (
+          <DataTable<T>
+            {...table}
+            pagination={paginationConfig}
+            loading={loading || table.loading}
+            loadingDelay={loadingDelay}
+          />
+        )}
+      </DelayedFallback>
 
-      {/* 5. Modales o elementos hijos */}
       {children}
     </div>
   );

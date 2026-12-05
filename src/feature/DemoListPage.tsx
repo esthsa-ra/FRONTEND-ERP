@@ -25,6 +25,7 @@ import { FormField } from "@/shared/components/molecules/forms/FormField";
 import { SelectField } from "@/shared/components/molecules/forms/SelectField";
 import { DateRangePicker } from "@/shared/components/molecules/forms/DateRangePicker";
 import { StatusBadge, type StatusVariant } from "@/shared/components/molecules/data-display/StatusBadge";
+import { RowActions, type RowActionItem } from "@/shared/components/molecules/data-display/RowActions";
 import { ConfirmDialog } from "@/shared/components/molecules/overlays/ConfirmDialog";
 import { FormModal } from "@/shared/components/organisms/FormModal";
 import { DetailDrawer } from "@/shared/components/organisms/DetailDrawer";
@@ -113,6 +114,7 @@ export const DemoListPage: React.FC = () => {
 
   // Estados de Demostración del Template
   const [simulatedState, setSimulatedState] = useState<"data" | "loading" | "empty" | "error">("data");
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [search, setSearch] = useState("");
   const [departmentFilter, setDepartmentFilter] = useState<string | number | undefined>(undefined);
   const [statusFilter, setStatusFilter] = useState<string | number | undefined>(undefined);
@@ -215,38 +217,71 @@ export const DemoListPage: React.FC = () => {
       title: "Acciones",
       dataIndex: "id",
       align: "center",
-      render: (_id, record) => (
-        <div className="flex items-center justify-center gap-1">
-          <Button
-            type="text"
-            icon={<Eye size={15} />}
-            tooltip="Ver detalles"
-            onClick={() => {
+      render: (_id, record, index) => {
+        // Demostración interactiva de la regla de acciones (Requerimiento 3.3):
+        // - El 1er registro simula tener 5 acciones (> 4), colapsando automáticamente a un botón elegante de (•••)
+        // - Los demás registros tienen 3 acciones (<= 4), mostrándose directamente en línea con tooltip flotante superior
+        const actions: RowActionItem[] = [
+          {
+            key: "view",
+            label: "Ver detalles",
+            icon: <Eye size={15} />,
+            variant: "primary",
+            tooltip: "Ver detalles del colaborador",
+            onClick: () => {
               setSelectedRecord(record);
               setIsDrawerOpen(true);
-            }}
-          />
-          <Button
-            type="text"
-            icon={<Edit size={15} />}
-            tooltip="Editar"
-            onClick={() => {
+            },
+          },
+          {
+            key: "edit",
+            label: "Editar colaborador",
+            icon: <Edit size={15} />,
+            variant: "primary",
+            tooltip: "Editar colaborador",
+            onClick: () => {
               setSelectedRecord(record);
               setIsFormModalOpen(true);
-            }}
-          />
-          <Button
-            type="text"
-            danger
-            icon={<Trash2 size={15} />}
-            tooltip="Eliminar"
-            onClick={() => {
+            },
+          },
+          ...(index === 0
+            ? [
+                {
+                  key: "duplicate",
+                  label: "Duplicar perfil",
+                  icon: <UserPlus size={15} />,
+                  variant: "primary" as const,
+                  tooltip: "Duplicar información del colaborador",
+                  onClick: () => {
+                    setSelectedRecord(record);
+                    setIsFormModalOpen(true);
+                  },
+                },
+                {
+                  key: "export",
+                  label: "Exportar expediente",
+                  icon: <Download size={15} />,
+                  variant: "neutral" as const,
+                  tooltip: "Descargar expediente en PDF",
+                  onClick: () => {},
+                },
+              ]
+            : []),
+          {
+            key: "delete",
+            label: "Eliminar colaborador",
+            icon: <Trash2 size={15} />,
+            variant: "danger",
+            tooltip: "Eliminar registro de colaborador",
+            onClick: () => {
               setRecordToDelete(record);
               setIsDeleteModalOpen(true);
-            }}
-          />
-        </div>
-      ),
+            },
+          },
+        ];
+
+        return <RowActions actions={actions} maxInline={4} />;
+      },
     },
   ];
 
@@ -382,12 +417,14 @@ export const DemoListPage: React.FC = () => {
             ],
           }}
 
-          // 3. Panel de Filtros (con regla de máx 3 inline y botón desplegable)
+          // 3. Panel de Filtros (con botón "Abrir Filtros" desplegable hacia abajo y chips activos)
           filters={{
             filters: [
               {
                 id: "department",
                 label: "Departamento",
+                value: departmentFilter,
+                onClear: () => setDepartmentFilter(undefined),
                 component: (
                   <FormField label="Departamento">
                     <SelectField
@@ -408,6 +445,16 @@ export const DemoListPage: React.FC = () => {
               {
                 id: "status",
                 label: "Estado",
+                value: statusFilter,
+                displayValue:
+                  statusFilter === "active"
+                    ? "Activo"
+                    : statusFilter === "pending"
+                    ? "Pendiente"
+                    : statusFilter === "inactive"
+                    ? "Inactivo"
+                    : undefined,
+                onClear: () => setStatusFilter(undefined),
                 component: (
                   <FormField label="Estado">
                     <SelectField
@@ -464,9 +511,13 @@ export const DemoListPage: React.FC = () => {
             searchPlaceholder: "Buscar por nombre, correo o puesto...",
             shownCount: filteredData.length,
             totalCount: MOCK_DATA.length,
+            isRefreshing,
             onRefresh: () => {
-              setSimulatedState("loading");
-              setTimeout(() => setSimulatedState("data"), 600);
+              setIsRefreshing(true);
+              window.setTimeout(() => {
+                setSimulatedState("data");
+                setIsRefreshing(false);
+              }, 600);
             },
           }}
 
@@ -487,6 +538,7 @@ export const DemoListPage: React.FC = () => {
 
           // 6. Paginación
           pagination={{
+            resetKey: [search, departmentFilter, statusFilter],
             current: currentPage,
             pageSize,
             total: filteredData.length,
