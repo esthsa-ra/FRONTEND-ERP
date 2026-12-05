@@ -1,7 +1,7 @@
 import React from "react";
 import { PageHeader, type PageHeaderProps } from "@/shared/components/organisms/PageHeader";
 import { StatCardGrid, type StatCardGridProps } from "@/shared/components/organisms/StatCardGrid";
-import { FilterPanel, type FilterPanelProps } from "@/shared/components/organisms/FilterPanel";
+import { FilterPanel, type FilterPanelProps } from "@/shared/components/organisms/filtering/FilterPanel";
 import { Toolbar, type ToolbarProps } from "@/shared/components/organisms/Toolbar";
 import { DataTable, type DataTableProps } from "@/shared/components/organisms/DataTable";
 import { Pagination, type PaginationProps } from "@/shared/components/molecules/data-display/Pagination";
@@ -9,22 +9,22 @@ import { ErrorState, type ErrorStateProps } from "@/shared/components/molecules/
 import { TableSkeleton } from "@/shared/components/molecules/feedback/AppSkeleton";
 
 export interface ListPageTemplateProps<T extends Record<string, unknown>> {
-  /** Configuración de la cabecera */
+  /** Configuración del encabezado de página */
   header: PageHeaderProps;
 
   /** Métricas / KPIs superiores opcionales */
   stats?: StatCardGridProps;
 
-  /** Panel de filtros opcional */
+  /** Barra / Panel de filtros desplegable */
   filters?: FilterPanelProps;
 
-  /** Barra de herramientas (búsqueda, refresh, acciones) */
+  /** Barra de herramientas de la tabla (búsqueda, refresh, contador) */
   toolbar?: ToolbarProps;
 
-  /** Configuración de la tabla */
+  /** Configuración de la tabla de datos */
   table: DataTableProps<T>;
 
-  /** Paginación opcional */
+  /** Controles de paginación de la tabla */
   pagination?: PaginationProps;
 
   /** Estado de error de la página */
@@ -33,7 +33,7 @@ export interface ListPageTemplateProps<T extends Record<string, unknown>> {
   /** Estado de carga global */
   loading?: boolean;
 
-  /** Contenido adicional o modales superpuestos */
+  /** Modales, cajones u otros elementos complementarios */
   children?: React.ReactNode;
 
   className?: string;
@@ -52,40 +52,40 @@ export function ListPageTemplate<T extends Record<string, unknown>>({
   className = "",
 }: ListPageTemplateProps<T>) {
   return (
-    <div className={`space-y-6 w-full ${className}`}>
-      {/* 1. Cabecera */}
+    <div className={`space-y-4 md:space-y-5 w-full ${className}`}>
+      {/* 1. Encabezado de dos zonas (Título/Breadcrumbs y Acciones principales) */}
       <PageHeader {...header} />
 
-      {/* 2. Tarjetas de métricas / KPI */}
+      {/* 2. Tarjetas de métricas / KPI opcionales */}
       {stats && (
         <StatCardGrid {...stats} loading={loading && stats.loading !== false} />
       )}
 
-      {/* 3. Panel de Filtros */}
-      {filters && <FilterPanel {...filters} />}
+      {/* 3. Búsqueda, filtros activos y controles desplegables antes de la tabla */}
+      {filters ? (
+        <FilterPanel {...filters} toolbar={toolbar} />
+      ) : (
+        toolbar && <Toolbar {...toolbar} />
+      )}
 
-      {/* 4. Toolbar */}
-      {toolbar && <Toolbar {...toolbar} />}
-
-      {/* 5. Contenido principal: Error, Loading o Tabla */}
+      {/* 4. Contenido Principal: Error, Loading o Tabla de Datos */}
       {error ? (
-        <div className="p-8 bg-[var(--ui-bg-surface)] rounded-[var(--ui-radius-lg)] ui-border">
+        <div className="p-8 bg-[var(--ui-bg-surface)] rounded-[var(--ui-radius-lg)] ui-border shadow-xs">
           <ErrorState {...error} />
         </div>
       ) : loading && (!table.data || table.data.length === 0) ? (
         <TableSkeleton rows={5} />
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-1">
           <DataTable<T> {...table} loading={loading || table.loading} />
 
-          {/* 6. Paginación */}
+          {/* 5. Pie de Tabla: Selector de Filas y Paginación Equilibrada */}
           {pagination && <Pagination {...pagination} />}
         </div>
       )}
 
-      {/* 7. Modales u otros elementos complementarios */}
+      {/* 6. Modales o elementos hijos */}
       {children}
     </div>
   );
 }
-
