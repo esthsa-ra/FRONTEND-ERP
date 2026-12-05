@@ -92,7 +92,9 @@ export function ListPageTemplate<T extends object>({
             showPagination={Boolean(pagination)}
             showRefresh={Boolean(toolbar?.onRefresh)}
             tableColumns={table.columns.length}
+            tableColumnKeys={table.columns.map((column) => column.key)}
             tableColumnWidths={table.columns.map((column) => column.width)}
+            tableColumnTitles={table.columns.map((column) => column.title)}
             tableRows={Math.min(pagination?.pageSize ?? 5, 6)}
             tableSelectable={table.selectable}
           />

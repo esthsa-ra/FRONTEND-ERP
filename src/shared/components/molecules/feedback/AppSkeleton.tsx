@@ -50,7 +50,9 @@ export interface ListPageSkeletonProps {
   showRefresh?: boolean;
   statCount?: number;
   tableColumns?: number;
+  tableColumnKeys?: readonly string[];
   tableColumnWidths?: readonly (number | string | undefined)[];
+  tableColumnTitles?: readonly React.ReactNode[];
   tableRows?: number;
   tableSelectable?: boolean;
 }
@@ -67,7 +69,9 @@ export const ListPageSkeleton: React.FC<ListPageSkeletonProps> = ({
   showRefresh = true,
   statCount = 4,
   tableColumns = 5,
+  tableColumnKeys,
   tableColumnWidths,
+  tableColumnTitles,
   tableRows = 5,
   tableSelectable = false,
 }) => (
@@ -123,7 +127,9 @@ export const ListPageSkeleton: React.FC<ListPageSkeletonProps> = ({
 
     <DataTableSkeleton
       columns={tableColumns}
+      columnKeys={tableColumnKeys}
       columnWidths={tableColumnWidths}
+      columnTitles={tableColumnTitles}
       rows={tableRows}
       selectable={tableSelectable}
     />

@@ -1,20 +1,28 @@
-import { Skeleton } from "@/shared/components/atoms/Skeleton";
+import type { ReactNode } from "react";
+
+import "./DataTableSkeleton.css";
 
 export interface DataTableSkeletonProps {
   /** Número de columnas de la tabla real. */
   columns?: number;
+  /** Claves de las columnas para identificar, por ejemplo, la columna de acciones. */
+  columnKeys?: readonly string[];
   /** Anchos definidos en las columnas reales, cuando están disponibles. */
   columnWidths?: readonly (number | string | undefined)[];
+  /** Títulos reales para mantener la estructura de la tabla durante la carga. */
+  columnTitles?: readonly ReactNode[];
   /** Número de filas visibles en la página actual. */
   rows?: number;
   /** Reserva la columna adicional de selección de filas. */
   selectable?: boolean;
 }
 
-/** Placeholder con la estructura visual de encabezados y filas de DataTable. */
+/** Placeholder temático que conserva encabezados y jerarquía visual de la tabla. */
 export function DataTableSkeleton({
   columns = 5,
+  columnKeys = [],
   columnWidths,
+  columnTitles,
   rows = 5,
   selectable = false,
 }: DataTableSkeletonProps) {
@@ -26,25 +34,29 @@ export function DataTableSkeleton({
   const columnCount = dataColumnCount + selectionColumnCount;
   const rowCount =
     Number.isFinite(rows) && rows > 0 ? Math.max(1, Math.floor(rows)) : 1;
+  const actionColumnIndex = columnKeys.findIndex((key) =>
+    ["actions", "acciones"].includes(key.toLowerCase()),
+  );
 
   return (
     <div
-      className="w-full overflow-x-auto rounded-[var(--ui-radius-lg)] shadow-xs"
+      className="data-table-skeleton"
       role="status"
       aria-label="Cargando resultados de la tabla"
     >
-      <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-[var(--ui-radius-lg)] border border-[var(--ui-border-soft)]">
+      <table className="data-table-skeleton__table">
         <thead>
           <tr>
             {Array.from({ length: columnCount }, (_, columnIndex) => {
               const isSelectionColumn = selectable && columnIndex === 0;
-              const columnWidth =
-                columnWidths?.[columnIndex - selectionColumnCount];
+              const dataColumnIndex = columnIndex - selectionColumnCount;
+              const columnTitle = columnTitles?.[dataColumnIndex];
+              const columnWidth = columnWidths?.[dataColumnIndex];
 
               return (
                 <th
                   key={columnIndex}
-                  className="border-b border-[var(--ui-border-soft)] bg-[var(--ui-bg-muted)] px-3.5 py-3 text-left"
+                  className="data-table-skeleton__heading"
                   style={
                     isSelectionColumn
                       ? { width: 44 }
@@ -53,16 +65,16 @@ export function DataTableSkeleton({
                         : { width: columnWidth }
                   }
                 >
-                  <Skeleton.Input
-                    active
-                    size="small"
-                    style={{
-                      width:
-                        isSelectionColumn || columnWidth === undefined
-                          ? `${55 + (columnIndex % 3) * 10}%`
-                          : "70%",
-                    }}
-                  />
+                  {isSelectionColumn ? (
+                    <span className="data-table-skeleton__checkbox" />
+                  ) : columnTitle !== undefined ? (
+                    columnTitle
+                  ) : (
+                    <span
+                      className="data-table-skeleton__bar data-table-skeleton__bar--medium"
+                      aria-hidden="true"
+                    />
+                  )}
                 </th>
               );
             })}
@@ -71,20 +83,47 @@ export function DataTableSkeleton({
         <tbody>
           {Array.from({ length: rowCount }, (_, rowIndex) => (
             <tr key={rowIndex}>
-              {Array.from({ length: columnCount }, (_, columnIndex) => (
-                <td
-                  key={columnIndex}
-                  className={`${
-                    rowIndex === rowCount - 1 ? "border-b-0" : "border-b"
-                  } border-[var(--ui-border-soft)] bg-[var(--ui-bg-surface)] px-3.5 py-3`}
-                >
-                  <Skeleton.Input
-                    active
-                    size="small"
-                    style={{ width: `${60 + ((rowIndex + columnIndex) % 3) * 10}%` }}
-                  />
-                </td>
-              ))}
+              {Array.from({ length: columnCount }, (_, columnIndex) => {
+                const isSelectionColumn = selectable && columnIndex === 0;
+                const dataColumnIndex = columnIndex - selectionColumnCount;
+                const isActionColumn = dataColumnIndex === actionColumnIndex;
+
+                return (
+                  <td
+                    key={columnIndex}
+                    className="data-table-skeleton__cell"
+                    aria-hidden="true"
+                  >
+                    {isSelectionColumn ? (
+                      <span className="data-table-skeleton__checkbox" />
+                    ) : isActionColumn ? (
+                      <span className="data-table-skeleton__actions">
+                        {Array.from({ length: 4 }, (_, actionIndex) => (
+                          <span
+                            key={actionIndex}
+                            className="data-table-skeleton__action"
+                          />
+                        ))}
+                      </span>
+                    ) : dataColumnIndex === 0 ? (
+                      <span className="data-table-skeleton__stack">
+                        <span className="data-table-skeleton__bar data-table-skeleton__bar--medium" />
+                        <span className="data-table-skeleton__bar data-table-skeleton__bar--long" />
+                      </span>
+                    ) : dataColumnIndex === 1 ? (
+                      <span className="data-table-skeleton__badge" />
+                    ) : (
+                      <span
+                        className={`data-table-skeleton__bar ${
+                          (rowIndex + dataColumnIndex) % 3 === 0
+                            ? "data-table-skeleton__bar--short"
+                            : "data-table-skeleton__bar--medium"
+                        }`}
+                      />
+                    )}
+                  </td>
+                );
+              })}
             </tr>
           ))}
         </tbody>

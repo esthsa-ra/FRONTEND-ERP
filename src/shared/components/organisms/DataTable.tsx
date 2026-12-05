@@ -5,8 +5,12 @@ import type { ColumnType, SorterResult } from "antd/es/table/interface";
 import type { Key } from "react";
 
 import "./DataTable.css";
+import {
+  DEFAULT_LOADING_DELAY_MS,
+  DelayedFallback,
+} from "@/shared/components/molecules/feedback/DelayedFallback";
+import { DataTableSkeleton } from "@/shared/components/molecules/feedback/DataTableSkeleton";
 import { EmptyState } from "@/shared/components/molecules/feedback/EmptyState";
-import { TableSkeleton } from "@/shared/components/molecules/feedback/AppSkeleton";
 import {
   Pagination,
   type PaginationProps,
@@ -53,8 +57,12 @@ export interface DataTableProps<T extends object> {
   data: T[];
   /** Campo o selector estable de la fila. */
   rowKey?: string | ((record: T) => Key);
-  /** Estado de carga de los datos. */
+  /** Carga inicial; mantiene oculto el estado vacío mientras se consulta. */
   loading?: boolean;
+  /** Actualización de resultados por cambios de búsqueda o filtros. */
+  updating?: boolean;
+  /** Retraso antes de sustituir la tabla por su skeleton. */
+  loadingDelay?: number;
   /** Habilita selección de filas. */
   selectable?: boolean;
   /** Claves seleccionadas, controladas por el consumidor. */
@@ -153,6 +161,8 @@ export function DataTable<T extends object>({
   data,
   rowKey = "id",
   loading = false,
+  updating = false,
+  loadingDelay = DEFAULT_LOADING_DELAY_MS,
   selectable = false,
   selectedRowKeys = [],
   onSelectionChange,
@@ -354,35 +364,47 @@ export function DataTable<T extends object>({
     onSortChange?.(field ?? activeSort.field ?? "", order);
   };
 
-  if (loading && data.length === 0) {
-    return <TableSkeleton rows={5} />;
-  }
-
   return (
     <div className="w-full space-y-1">
-      <div className={`erp-data-table shadow-xs ${className}`}>
-        <Table<T>
-          columns={antColumns}
-          dataSource={visibleData}
-          rowKey={rowKey}
-          loading={loading}
-          pagination={false}
-          rowSelection={rowSelection}
-          onChange={handleTableChange}
-          scroll={scroll ?? { x: "max-content" }}
-          size={size}
-          rowClassName={rowClassName}
-          locale={{
-            emptyText: (
-              <EmptyState
-                title={emptyText}
-                actionLabel={emptyActionLabel}
-                onAction={onEmptyAction}
-              />
-            ),
-          }}
-        />
-      </div>
+      <DelayedFallback
+        active={updating || (loading && data.length === 0)}
+        delay={loadingDelay}
+        fallback={
+          <DataTableSkeleton
+            columns={columns.length}
+            columnKeys={columns.map((column) => column.key)}
+            columnWidths={columns.map((column) => column.width)}
+            columnTitles={columns.map((column) => column.title)}
+            rows={Math.min(pageSize, 6)}
+            selectable={selectable}
+          />
+        }
+      >
+        <div className={`erp-data-table shadow-xs ${className}`}>
+          <Table<T>
+            columns={antColumns}
+            dataSource={visibleData}
+            rowKey={rowKey}
+            loading={loading && data.length > 0}
+            pagination={false}
+            rowSelection={rowSelection}
+            onChange={handleTableChange}
+            scroll={scroll ?? { x: "max-content" }}
+            size={size}
+            rowClassName={rowClassName}
+            locale={{
+              emptyText:
+                (loading || updating) && data.length === 0 ? null : (
+                  <EmptyState
+                    title={emptyText}
+                    actionLabel={emptyActionLabel}
+                    onAction={onEmptyAction}
+                  />
+                ),
+            }}
+          />
+        </div>
+      </DelayedFallback>
 
       {pagination && (
         <Pagination
