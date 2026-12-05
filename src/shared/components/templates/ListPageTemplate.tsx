@@ -1,14 +1,17 @@
 import React from "react";
 import { PageHeader, type PageHeaderProps } from "@/shared/components/organisms/PageHeader";
 import { StatCardGrid, type StatCardGridProps } from "@/shared/components/organisms/StatCardGrid";
-import { FilterPanel, type FilterPanelProps } from "@/shared/components/organisms/filtering/FilterPanel";
+import { FilterPanel, type FilterPanelProps } from "@/shared/components/organisms/FilterPanel";
 import { Toolbar, type ToolbarProps } from "@/shared/components/organisms/Toolbar";
-import { DataTable, type DataTableProps } from "@/shared/components/organisms/DataTable";
-import { Pagination, type PaginationProps } from "@/shared/components/molecules/data-display/Pagination";
+import {
+  DataTable,
+  type DataTablePaginationProps,
+  type DataTableProps,
+} from "@/shared/components/organisms/DataTable";
 import { ErrorState, type ErrorStateProps } from "@/shared/components/molecules/feedback/ErrorState";
 import { TableSkeleton } from "@/shared/components/molecules/feedback/AppSkeleton";
 
-export interface ListPageTemplateProps<T extends Record<string, unknown>> {
+export interface ListPageTemplateProps<T extends object> {
   /** Configuración del encabezado de página */
   header: PageHeaderProps;
 
@@ -22,10 +25,10 @@ export interface ListPageTemplateProps<T extends Record<string, unknown>> {
   toolbar?: ToolbarProps;
 
   /** Configuración de la tabla de datos */
-  table: DataTableProps<T>;
+  table: Omit<DataTableProps<T>, "pagination">;
 
-  /** Controles de paginación de la tabla */
-  pagination?: PaginationProps;
+  /** Controles de paginación; la página define resetKey según sus propios criterios. */
+  pagination?: DataTablePaginationProps;
 
   /** Estado de error de la página */
   error?: ErrorStateProps | null;
@@ -39,7 +42,7 @@ export interface ListPageTemplateProps<T extends Record<string, unknown>> {
   className?: string;
 }
 
-export function ListPageTemplate<T extends Record<string, unknown>>({
+export function ListPageTemplate<T extends object>({
   header,
   stats,
   filters,
@@ -51,6 +54,13 @@ export function ListPageTemplate<T extends Record<string, unknown>>({
   children,
   className = "",
 }: ListPageTemplateProps<T>) {
+  const paginationConfig: DataTablePaginationProps | undefined = pagination
+    ? {
+        ...pagination,
+        mode: pagination.mode ?? "server",
+      }
+    : undefined;
+
   return (
     <div className={`space-y-4 md:space-y-5 w-full ${className}`}>
       {/* 1. Encabezado de dos zonas (Título/Breadcrumbs y Acciones principales) */}
@@ -76,15 +86,14 @@ export function ListPageTemplate<T extends Record<string, unknown>>({
       ) : loading && (!table.data || table.data.length === 0) ? (
         <TableSkeleton rows={5} />
       ) : (
-        <div className="space-y-1">
-          <DataTable<T> {...table} loading={loading || table.loading} />
-
-          {/* 5. Pie de Tabla: Selector de Filas y Paginación Equilibrada */}
-          {pagination && <Pagination {...pagination} />}
-        </div>
+        <DataTable<T>
+          {...table}
+          pagination={paginationConfig}
+          loading={loading || table.loading}
+        />
       )}
 
-      {/* 6. Modales o elementos hijos */}
+      {/* 5. Modales o elementos hijos */}
       {children}
     </div>
   );

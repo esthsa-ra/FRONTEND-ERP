@@ -1,0 +1,80 @@
+.erp-data-table {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--ui-radius-lg);
+}
+
+.erp-data-table .ant-table {
+  background: transparent !important;
+  color: var(--ui-text-primary) !important;
+}
+
+.erp-data-table .ant-table-container {
+  border: 1px solid var(--ui-border-soft) !important;
+  border-radius: var(--ui-radius-lg) !important;
+  overflow: hidden;
+}
+
+.erp-data-table .ant-table-thead > tr > th {
+  background: var(--ui-bg-muted) !important;
+  color: var(--ui-text-secondary) !important;
+  font-weight: 600 !important;
+  font-size: var(--ui-text-xs) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  border-bottom: 1px solid var(--ui-border-soft) !important;
+  padding: 10px 14px !important;
+  transition: background-color 0.2s;
+}
+
+.erp-data-table .ant-table-thead > tr > th::before {
+  display: none !important;
+}
+
+.erp-data-table .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--ui-border-soft) !important;
+  padding: 12px 14px !important;
+  color: var(--ui-text-secondary) !important;
+  font-size: var(--ui-text-sm) !important;
+  background: var(--ui-bg-surface) !important;
+  transition: background-color 0.15s;
+}
+
+.erp-data-table .ant-table-tbody > tr:last-child > td {
+  border-bottom: none !important;
+}
+
+.erp-data-table .ant-table-tbody > tr:hover > td {
+  background: var(--ui-bg-muted) !important;
+}
+
+.erp-data-table .ant-table-tbody > tr.ant-table-row-selected > td {
+  background: var(--ui-primary-soft) !important;
+}
+
+.erp-data-table .ant-table-column-sorter {
+  color: var(--ui-text-tertiary) !important;
+  margin-left: 6px !important;
+  transition: color 0.15s;
+}
+
+.erp-data-table .ant-table-column-sorter-up.active,
+.erp-data-table .ant-table-column-sorter-down.active {
+  color: var(--ui-primary) !important;
+}
+
+.erp-data-table .ant-table-cell-fix-left,
+.erp-data-table .ant-table-cell-fix-right {
+  background: var(--ui-bg-surface) !important;
+}
+
+.erp-data-table .ant-table-thead > tr > th.ant-table-cell-fix-left,
+.erp-data-table .ant-table-thead > tr > th.ant-table-cell-fix-right {
+  background: var(--ui-bg-muted) !important;
+}
+
+.erp-data-table .ant-table-tbody > tr:hover > td.ant-table-cell-fix-left,
+.erp-data-table .ant-table-tbody > tr:hover > td.ant-table-cell-fix-right {
+  background: var(--ui-bg-muted) !important;
+}
