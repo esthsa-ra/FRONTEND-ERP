@@ -17,10 +17,14 @@ export interface ToolbarProps {
   onSearchChange?: (value: string) => void;
   /** Texto orientativo del buscador. */
   searchPlaceholder?: string;
-  /** Número de resultados visibles en la página actual. */
+  /** Número de resultados visibles si no se proporciona un rango de paginación. */
   shownCount?: number;
   /** Número total de resultados. */
   totalCount?: number;
+  /** Página actual para mostrar el mismo rango que el control de paginación. */
+  currentPage?: number;
+  /** Tamaño de página para mostrar el mismo rango que el control de paginación. */
+  pageSize?: number;
   /** Actualiza los datos de la lista. */
   onRefresh?: () => void;
   /** Indica que la actualización está en curso. */
@@ -45,6 +49,8 @@ export function Toolbar({
   searchPlaceholder = "Buscar...",
   shownCount,
   totalCount,
+  currentPage,
+  pageSize,
   onRefresh,
   isRefreshing = false,
   actions,
@@ -53,6 +59,32 @@ export function Toolbar({
   filterToggle,
 }: ToolbarProps) {
   const hasCountInfo = totalCount !== undefined;
+  const safeTotal =
+    Number.isFinite(totalCount) && totalCount !== undefined && totalCount >= 0
+      ? Math.floor(totalCount)
+      : 0;
+  const safeShownCount =
+    Number.isFinite(shownCount) && shownCount !== undefined && shownCount >= 0
+      ? Math.floor(shownCount)
+      : 0;
+  const safePageSize =
+    Number.isFinite(pageSize) && pageSize !== undefined && pageSize > 0
+      ? Math.max(1, Math.floor(pageSize))
+      : 10;
+  const totalPages = Math.max(1, Math.ceil(safeTotal / safePageSize));
+  const safeCurrentPage =
+    Number.isFinite(currentPage) && currentPage !== undefined
+      ? Math.min(Math.max(1, Math.floor(currentPage)), totalPages)
+      : 1;
+  const startRecord =
+    safeTotal === 0 ? 0 : (safeCurrentPage - 1) * safePageSize + 1;
+  const endRecord = Math.min(safeCurrentPage * safePageSize, safeTotal);
+  const hasPageRange = currentPage !== undefined && pageSize !== undefined;
+  const countLabel = hasPageRange
+    ? safeTotal === 0
+      ? "0"
+      : `${startRecord}-${endRecord}`
+    : String(safeShownCount).padStart(2, "0");
 
   return (
     <div
@@ -73,11 +105,11 @@ export function Toolbar({
           <span className="text-xs text-[var(--ui-text-secondary)]">
             Mostrando{" "}
             <strong className="font-semibold text-[var(--ui-primary)]">
-              {String(shownCount ?? 0).padStart(2, "0")}
+              {countLabel}
             </strong>{" "}
             de{" "}
             <strong className="text-[var(--ui-text-primary)]">
-              {totalCount}
+              {safeTotal}
             </strong>{" "}
             resultados
           </span>

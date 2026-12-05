@@ -71,6 +71,20 @@ export function ListPageTemplate<T extends object>({
   const isInitialLoading = Boolean(
     !error && (loading || table.loading) && table.data.length === 0,
   );
+  const toolbarTotalCount = pagination
+    ? pagination.mode === "client"
+      ? table.data.length
+      : pagination.total ?? table.data.length
+    : toolbar?.totalCount;
+  const toolbarWithPagination = toolbar
+    ? {
+        ...toolbar,
+        totalCount: toolbarTotalCount,
+        currentPage: pagination?.current,
+        pageSize:
+          pagination?.pageSize ?? pagination?.initialPageSize,
+      }
+    : undefined;
 
   return (
     <div className={`space-y-4 md:space-y-5 w-full ${className}`}>
@@ -106,9 +120,9 @@ export function ListPageTemplate<T extends object>({
         {stats && <StatCardGrid {...stats} />}
 
         {filters ? (
-          <FilterPanel {...filters} toolbar={toolbar} />
+          <FilterPanel {...filters} toolbar={toolbarWithPagination} />
         ) : (
-          toolbar && <Toolbar {...toolbar} />
+          toolbarWithPagination && <Toolbar {...toolbarWithPagination} />
         )}
 
         {error ? (

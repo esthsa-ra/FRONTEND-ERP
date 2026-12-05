@@ -147,6 +147,7 @@ export function Pagination({
           </div>
         )}
 
+
         {showTotal && (
           <span className="text-xs text-[var(--ui-text-tertiary)] hidden md:inline-block">
             {safeTotal === 0 ? (
@@ -163,13 +164,14 @@ export function Pagination({
             ) : (
               <>
                 Mostrando{" "}
-                <strong className="text-[var(--ui-text-primary)] font-medium">
+                <strong className="font-semibold text-[var(--ui-primary)]">
                   {startRecord}-{endRecord}
                 </strong>{" "}
                 de{" "}
                 <strong className="text-[var(--ui-text-primary)] font-medium">
                   {safeTotal}
-                </strong>
+                </strong>{" "}
+                resultados
               </>
             )}
           </span>
