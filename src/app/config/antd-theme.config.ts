@@ -15,6 +15,11 @@ const colors = {
     red: "#F71B62",
     green: "#16A34A",
   } satisfies Record<AccentColor, string>,
+  secondary: {
+    blue: "#01C2F2",
+    red: "#FF8A00",
+    green: "#A3E635",
+  } satisfies Record<AccentColor, string>,
   danger: "#F71B62",
   success: "#01C2F2",
   warning: "#F4A411",
@@ -40,6 +45,18 @@ const colors = {
   },
 } as const;
 
+function getCssColor(name: string, fallback: string): string {
+  if (typeof document === "undefined") {
+    return fallback;
+  }
+
+  return (
+    getComputedStyle(document.documentElement)
+      .getPropertyValue(name)
+      .trim() || fallback
+  );
+}
+
 const fontScale = {
   small: 15 / 16,
   normal: 1,
@@ -57,6 +74,14 @@ export function buildAntTheme(preferences: UIPreferences): ThemeConfig {
     preferences.theme === "dark" ? colors.dark : colors.light;
   const scale = fontScale[preferences.fontSize];
   const radius = radiusScale[preferences.radius];
+  const primary = getCssColor(
+    "--ui-primary",
+    colors.accent[preferences.accent],
+  );
+  const secondary = getCssColor(
+    "--ui-secondary",
+    colors.secondary[preferences.accent],
+  );
   const borderColor =
     preferences.border === "none"
       ? "transparent"
@@ -66,8 +91,8 @@ export function buildAntTheme(preferences: UIPreferences): ThemeConfig {
 
   return {
     token: {
-      colorPrimary: colors.accent[preferences.accent],
-      colorInfo: colors.info,
+      colorPrimary: primary,
+      colorInfo: secondary,
       colorSuccess: colors.success,
       colorWarning: colors.warning,
       colorError: colors.danger,

@@ -18,17 +18,26 @@
   /* Azul */
   --palette-blue-500: #1366F5;
   --palette-blue-20: rgba(19, 102, 245, 0.20);
+  /* Cyan color segundario del azul */
+  --palette-cyan-500: #01C2F2;
+  --palette-cyan-20: rgba(1, 194, 242, 0.20);
 
   /* Rojo */
   --palette-red-500: #F71B62;
   --palette-red-20: rgba(247, 27, 98, 0.20);
+  /* Naranja color segundario de rojo*/
+  --palette-orange-500: #FF8A00;
+  --palette-orange-20: rgba(255, 138, 0, 0.20);
 
   /* Verde */
   --palette-green-500: #16A34A;
   --palette-green-20: rgba(22, 163, 74, 0.20);
+  /* Verde claro color segundario de verde */
+  --palette-teal-500: #A3E635;
+  --palette-teal-20: rgba(163, 230, 53, 0.20);
+
 
   /* Cyan / Gray / Yellow / Purple (antes en index.css) */
-  --palette-cyan-20: rgba(1, 194, 242, 0.20);
   --palette-gray-20: rgba(148, 147, 151, 0.20);
 
   /* Semánticos */
@@ -120,6 +129,10 @@
   --ui-primary-soft: var(--palette-blue-20);
   --ui-primary-hover: #1056D5;
   --ui-primary-contrast: #FFFFFF;
+  --ui-secondary: var(--palette-cyan-500);
+  --ui-secondary-soft: var(--palette-cyan-20);
+  --ui-secondary-hover: #01A0D9;
+  --ui-secondary-contrast: #FFFFFF;
 }
 
 :root[data-accent="red"] {
@@ -127,6 +140,10 @@
   --ui-primary-soft: var(--palette-red-20);
   --ui-primary-hover: #D91452;
   --ui-primary-contrast: #FFFFFF;
+  --ui-secondary: var(--palette-orange-500);
+  --ui-secondary-soft: var(--palette-orange-20);
+  --ui-secondary-hover: #E67A00;
+  --ui-secondary-contrast: #FFFFFF;
 }
 
 :root[data-accent="green"] {
@@ -134,6 +151,10 @@
   --ui-primary-soft: var(--palette-green-20);
   --ui-primary-hover: #15803D;
   --ui-primary-contrast: #FFFFFF;
+  --ui-secondary: var(--palette-teal-500);
+  --ui-secondary-soft: var(--palette-teal-20);
+  --ui-secondary-hover: #A3E635;
+  --ui-secondary-contrast: #000000;
 }
 
 
@@ -207,7 +228,6 @@
 
 :root {
   --ui-root-font-size: 16px;
-
   --ui-text-2xs: 0.625rem;
   --ui-text-xs: 0.75rem;
   --ui-text-sm: 0.8125rem;
@@ -279,60 +299,6 @@
 
 
 /* ==========================================================
-   12. COMPATIBILIDAD CON NOMBRES ANTERIORES
-   Permite que los componentes existentes sigan funcionando
-   mientras migras gradualmente a los nuevos tokens --ui-*.
-   ========================================================== */
-
-:root {
-  --color-blue-500: var(--palette-blue-500);
-  --color-blue-20: var(--palette-blue-20);
-
-  --color-pink-500: var(--palette-red-500);
-  --color-pink-20: var(--palette-red-20);
-
-  --color-cyan-500: var(--ui-success);
-  --color-cyan-20: var(--palette-cyan-20);
-
-  --color-gray-500: var(--ui-neutral);
-  --color-gray-20: var(--palette-gray-20);
-
-  --color-yellow-500: var(--ui-warning);
-  --color-purple-500: var(--ui-confirmation);
-
-  --color-white: var(--palette-white);
-  --color-black: var(--palette-black);
-
-  --color-black-10: var(--palette-black-10);
-  --color-black-40: var(--palette-black-40);
-  --color-black-60: var(--palette-black-60);
-  --color-black-80: var(--palette-black-80);
-
-  --color-white-10: var(--palette-white-10);
-  --color-white-40: var(--palette-white-40);
-  --color-white-60: var(--palette-white-60);
-  --color-white-80: var(--palette-white-80);
-
-  --color-bg-main-1: var(--ui-bg-main);
-  --color-bg-main-2: var(--ui-bg-surface);
-  --color-bg-main-3: var(--ui-bg-elevated);
-  --color-bg-sidebar: var(--ui-bg-sidebar);
-
-  --color-text-primary: var(--ui-text-primary);
-  --color-text-secondary: var(--ui-text-secondary);
-  --color-text-tertiary: var(--ui-text-tertiary);
-  --color-text-quaternary: var(--ui-text-quaternary);
-
-  --color-text-link: var(--ui-primary);
-  --color-text-alert: var(--ui-danger);
-  --color-text-highlight: var(--ui-success);
-
-  --color-border-light: var(--ui-border-soft);
-  --color-border-medium: var(--ui-border-strong);
-}
-
-
-/* ==========================================================
    13. CONEXIÓN CON TAILWIND 4
    ========================================================== */
 
@@ -342,6 +308,11 @@
   --color-primary-hover: var(--ui-primary-hover);
   --color-primary-soft: var(--ui-primary-soft);
   --color-primary-contrast: var(--ui-primary-contrast);
+
+  --color-secondary: var(--ui-secondary);
+  --color-secondary-hover: var(--ui-secondary-hover);
+  --color-secondary-soft: var(--ui-secondary-soft);
+  --color-secondary-contrast: var(--ui-secondary-contrast);
 
   --color-danger: var(--ui-danger);
   --color-success: var(--ui-success);
@@ -369,8 +340,10 @@
 
   /* Paleta estática */
   --color-blue-500: var(--palette-blue-500);
+  --color-green-500: var(--palette-green-500);
   --color-pink-500: var(--palette-red-500);
-  --color-cyan-500: var(--ui-success);
+  --color-orange-500: var(--palette-orange-500);
+  --color-cyan-500: var(--palette-cyan-500);
   --color-gray-500: var(--ui-neutral);
   --color-yellow-500: var(--ui-warning);
   --color-purple-500: var(--ui-confirmation);
