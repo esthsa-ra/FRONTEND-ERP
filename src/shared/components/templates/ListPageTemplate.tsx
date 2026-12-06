@@ -116,6 +116,13 @@ export function ListPageTemplate<T extends object>({
       >
         {/* El contenido real permanece montado y visible durante el retraso. */}
         <PageHeader {...header} />
+        <div
+          aria-hidden="true"
+          className="h-1 w-16 rounded-full"
+          style={{
+            background: "linear-gradient(90deg, var(--ui-primary), var(--ui-secondary))",
+          }}
+        />
 
         {stats && <StatCardGrid {...stats} />}
 

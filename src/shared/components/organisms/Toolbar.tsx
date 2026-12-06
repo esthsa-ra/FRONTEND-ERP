@@ -128,7 +128,7 @@ export function Toolbar({
               text-xs font-medium transition-colors
               ${
                 filterToggle.isOpen
-                  ? "border-[var(--ui-primary)] bg-[var(--ui-primary-soft)] text-[var(--ui-primary)]"
+                  ? "border-[var(--ui-secondary)] bg-[var(--ui-secondary-soft)] text-[var(--ui-secondary)]"
                   : "border-[var(--ui-border-soft)] bg-[var(--ui-bg-muted)] text-[var(--ui-text-primary)] hover:border-[var(--ui-border-medium)] hover:bg-[var(--ui-bg-surface)]"
               }
             `}

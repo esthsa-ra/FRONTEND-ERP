@@ -3,7 +3,7 @@
 /* ==========================================================
    DESIGN TOKENS — Fuente única de verdad del ERP
    data-theme  → light | dark
-   data-accent → blue | red | green
+   data-accent → blue | red | green (principal + complementary color)
    data-border → none | subtle | strong
    data-radius → rounded | semi-rounded | square
    data-font-size → small | normal | large
@@ -308,7 +308,6 @@
   --color-primary-hover: var(--ui-primary-hover);
   --color-primary-soft: var(--ui-primary-soft);
   --color-primary-contrast: var(--ui-primary-contrast);
-
   --color-secondary: var(--ui-secondary);
   --color-secondary-hover: var(--ui-secondary-hover);
   --color-secondary-soft: var(--ui-secondary-soft);
