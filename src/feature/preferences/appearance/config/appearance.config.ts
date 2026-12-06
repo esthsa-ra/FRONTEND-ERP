@@ -29,15 +29,22 @@ export const THEME_OPTIONS: AppearanceOption<ThemeMode>[] = [
 ];
 
 export const ACCENT_OPTIONS: AppearanceOption<AccentColor>[] = [
-  { value: "blue", label: "Azul" },
-  { value: "green", label: "Verde" },
-  { value: "red", label: "Rojo" },
+  { value: "blue", label: "Azul + Cyan" },
+  { value: "green", label: "Verde + Verde claro" },
+  { value: "red", label: "Rosa + Naranja" },
 ];
 
+/** Muestras de los colores principal y complementario de cada acento. */
 export const ACCENT_PREVIEW_COLORS: Record<AccentColor, string> = {
-  blue: "#1366F5",
-  green: "#16A34A",
-  red: "#F71B62",
+  blue: "var(--palette-blue-500)",
+  green: "var(--palette-green-500)",
+  red: "var(--palette-red-500)",
+};
+
+export const ACCENT_PREVIEW_SECONDARY_COLORS: Record<AccentColor, string> = {
+  blue: "var(--palette-cyan-500)",
+  green: "var(--palette-teal-500)",
+  red: "var(--palette-orange-500)",
 };
 
 export const RADIUS_PREVIEW_PX: Record<RadiusAxis, number> = {

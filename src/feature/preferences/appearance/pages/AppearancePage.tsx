@@ -4,6 +4,7 @@ import { AppearanceOptionGroup } from "../components/AppearanceOptionGroup";
 import {
   ACCENT_OPTIONS,
   ACCENT_PREVIEW_COLORS,
+  ACCENT_PREVIEW_SECONDARY_COLORS,
   BORDER_OPTIONS,
   FONT_OPTIONS,
   FONT_PREVIEW_PX,
@@ -47,17 +48,22 @@ export default function AppearancePage() {
 
       <AppearanceOptionGroup
         legend="Color principal"
-        description="Botones, enlaces y elementos activos."
+        description="Elige una combinación: el primer color destaca acciones y el segundo complementa detalles."
         name="accent"
         value={accent}
         options={ACCENT_OPTIONS}
         onChange={(value) => setAppearance({ accent: value })}
         renderPreview={(value) => (
-          <span
-            aria-hidden="true"
-            className="block size-8 rounded-full"
-            style={{ backgroundColor: ACCENT_PREVIEW_COLORS[value] }}
-          />
+          <span aria-hidden="true" className="flex items-center">
+            <span
+              className="z-10 block size-8 rounded-full ring-2 ring-background"
+              style={{ backgroundColor: ACCENT_PREVIEW_COLORS[value] }}
+            />
+            <span
+              className="-ml-2 block size-6 rounded-full ring-2 ring-background"
+              style={{ backgroundColor: ACCENT_PREVIEW_SECONDARY_COLORS[value] }}
+            />
+          </span>
         )}
       />
 
@@ -124,6 +130,7 @@ export default function AppearancePage() {
             className="rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground"
           />
           <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">Etiqueta</span>
+          <span className="rounded-full bg-secondary-soft px-3 py-1 text-xs font-medium text-secondary">Complementario</span>
         </div>
       </section>
     </div>
