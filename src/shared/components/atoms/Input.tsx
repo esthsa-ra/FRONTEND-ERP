@@ -1,3 +1,8 @@
+//src/shared/components/atoms/Input.tsx
+//funcion: Componente Input que permite mostrar un input con las funcionalidades de Ant Design. 
+// Se puede pasar cualquier prop de Input de Ant Design.
+// Se puede pasar un tooltip opcional sobre el input.
+
 import { Input as AntInput } from "antd";
 import type { InputProps, InputRef, TextAreaProps } from "antd/es/input";
 import type { TextAreaRef } from "antd/es/input/TextArea";

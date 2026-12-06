@@ -1,3 +1,7 @@
+//src/shared/components/atoms/Skeleton.tsx
+//funcion: Componente Skeleton que permite mostrar un esqueleto de carga con las funcionalidades de Ant Design. 
+// Se puede pasar cualquier prop de Skeleton de Ant Design.
+
 import { Skeleton as AntSkeleton } from "antd";
 import type { SkeletonProps } from "antd";
 import React from "react";

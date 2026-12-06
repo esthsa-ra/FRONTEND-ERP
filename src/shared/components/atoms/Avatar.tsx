@@ -1,3 +1,6 @@
+//src/shared/components/atoms/Avatar.tsx
+//funcion: Cuando no se pasa un icono, se renderiza el icono de usuario por defecto. 
+// Se puede pasar cualquier icono de lucide-react como prop.
 import { Avatar as AntAvatar } from "antd";
 import type { AvatarProps } from "antd";
 import React from "react";

@@ -1,3 +1,6 @@
+//src/shared/components/molecules/data-display/Pagination.tsx
+//funcion: Componente Pagination que permite mostrar un control de paginación con las funcionalidades de Ant Design. 
+//Un Pagination es un control que permite al usuario navegar entre diferentes páginas de datos.
 import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Select } from "antd";

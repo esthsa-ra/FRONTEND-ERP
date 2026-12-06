@@ -1,3 +1,7 @@
+//src/shared/components/atoms/Checkbox.tsx
+//funcion: Componente Checkbox que permite mostrar un checkbox con las funcionalidades de Ant Design. 
+// Se puede pasar cualquier prop de Checkbox de Ant Design.
+
 import { Checkbox as AntCheckbox } from "antd";
 import type { CheckboxProps } from "antd";
 import { forwardRef } from "react";
