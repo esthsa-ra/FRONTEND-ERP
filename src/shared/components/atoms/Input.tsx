@@ -1,11 +1,5 @@
-//src/shared/components/atoms/Input.tsx
-//funcion: Componente Input que permite mostrar un input con las funcionalidades de Ant Design. 
-// Se puede pasar cualquier prop de Input de Ant Design.
-// Se puede pasar un tooltip opcional sobre el input.
-
 import { Input as AntInput } from "antd";
-import type { InputProps, InputRef, TextAreaProps } from "antd/es/input";
-import type { TextAreaRef } from "antd/es/input/TextArea";
+import type { InputProps, InputRef } from "antd/es/input";
 import { forwardRef } from "react";
 
 const InternalInput = forwardRef<InputRef, InputProps>((props, ref) => {
@@ -34,14 +28,3 @@ Input.Search = AntInput.Search;
 Input.TextArea = AntInput.TextArea;
 Input.Group = AntInput.Group;
 Input.OTP = AntInput.OTP;
-
-export const TextArea = forwardRef<TextAreaRef, TextAreaProps>(
-  (props, ref) => (
-    <AntInput.TextArea
-      ref={ref}
-      autoSize={{ minRows: 2, maxRows: 8 }}
-      {...props}
-    />
-  )
-);
-TextArea.displayName = "TextArea";

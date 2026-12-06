@@ -9,24 +9,28 @@ export interface StatusBadgeProps {
   className?: string;
 }
 
+/** Deriva un tinte translúcido de un token semántico. */
+const tint = (color: string, percent: number) =>
+  `color-mix(in srgb, ${color} ${percent}%, transparent)`;
+
 const statusStyles: Record<StatusVariant, { bg: string; text: string; dotColor: string; border: string }> = {
   success: {
-    bg: "rgba(1, 194, 242, 0.12)",
+    bg: tint("var(--ui-success)", 12),
     text: "var(--ui-success)",
     dotColor: "var(--ui-success)",
-    border: "rgba(1, 194, 242, 0.25)",
+    border: tint("var(--ui-success)", 25),
   },
   warning: {
-    bg: "rgba(244, 164, 17, 0.12)",
+    bg: tint("var(--ui-warning)", 12),
     text: "var(--ui-warning)",
     dotColor: "var(--ui-warning)",
-    border: "rgba(244, 164, 17, 0.25)",
+    border: tint("var(--ui-warning)", 25),
   },
   danger: {
-    bg: "rgba(247, 27, 98, 0.12)",
+    bg: tint("var(--ui-danger)", 12),
     text: "var(--ui-danger)",
     dotColor: "var(--ui-danger)",
-    border: "rgba(247, 27, 98, 0.25)",
+    border: tint("var(--ui-danger)", 25),
   },
   info: {
     bg: "var(--ui-primary-soft)",
@@ -75,4 +79,3 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
     </span>
   );
 };
-

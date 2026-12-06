@@ -13,7 +13,7 @@ export const Modal: React.FC<ModalProps> = ({
   children,
   closeIcon = <X size={18} className="text-[var(--ui-text-tertiary)] hover:text-[var(--ui-text-primary)] transition-colors" />,
   centered = true,
-  destroyOnClose = true,
+  destroyOnHidden = true,
   ...props
 }) => {
   const customTitle = (title || description) ? (
@@ -28,11 +28,10 @@ export const Modal: React.FC<ModalProps> = ({
       title={customTitle}
       centered={centered}
       closeIcon={closeIcon}
-      destroyOnClose={destroyOnClose}
+      destroyOnHidden={destroyOnHidden}
       {...props}
     >
       {children}
     </AntModal>
   );
 };
-

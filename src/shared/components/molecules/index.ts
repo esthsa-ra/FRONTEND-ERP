@@ -1,4 +1,3 @@
-// Molecules
 export * from "./forms/FormField";
 export * from "./forms/SelectField";
 export * from "./forms/DateRangePicker";
@@ -11,6 +10,9 @@ export * from "./data-display/Pagination";
 export * from "./data-display/StatusBadge";
 export * from "./data-display/StatCard";
 export * from "./data-display/RowActions";
+
+export * from "./filtering/FilterControls";
+export * from "./filtering/ActiveFilterChips";
 
 export * from "./feedback/EmptyState";
 export * from "./feedback/ErrorState";

@@ -30,7 +30,7 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({
       onClose={onClose}
       width={width}
       closable={false}
-      destroyOnClose
+      destroyOnHidden
       className={className}
       styles={{
         header: {
@@ -75,4 +75,3 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({
     </AntDrawer>
   );
 };
-

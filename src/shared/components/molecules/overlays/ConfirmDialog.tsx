@@ -18,40 +18,33 @@ export interface ConfirmDialogProps {
   children?: React.ReactNode;
 }
 
-const variantConfig: Record<
-  ConfirmVariant,
-  { icon: React.ReactNode; colorClass: string; confirmDanger?: boolean; confirmType?: "primary" | "default" }
-> = {
+interface VariantConfig {
+  icon: React.ReactNode;
+  colorClass: string;
+  confirmDanger?: boolean;
+}
+
+const infoConfig: VariantConfig = {
+  icon: <Info size={20} className="text-[var(--ui-primary)]" />,
+  colorClass: "bg-[var(--ui-primary-soft)]",
+};
+
+const variantConfig: Record<ConfirmVariant, VariantConfig> = {
   danger: {
     icon: <Trash2 size={20} className="text-[var(--ui-danger)]" />,
     colorClass: "bg-[var(--palette-red-20)]",
     confirmDanger: true,
-    confirmType: "primary",
   },
   warning: {
     icon: <AlertTriangle size={20} className="text-[var(--ui-warning)]" />,
-    colorClass: "bg-[rgba(244,164,17,0.15)]",
-    confirmDanger: false,
-    confirmType: "primary",
+    colorClass: "bg-[color-mix(in_srgb,var(--ui-warning)_15%,transparent)]",
   },
   success: {
     icon: <CheckCircle2 size={20} className="text-[var(--ui-success)]" />,
-    colorClass: "bg-[rgba(1,194,242,0.15)]",
-    confirmDanger: false,
-    confirmType: "primary",
+    colorClass: "bg-[color-mix(in_srgb,var(--ui-success)_15%,transparent)]",
   },
-  info: {
-    icon: <Info size={20} className="text-[var(--ui-primary)]" />,
-    colorClass: "bg-[var(--ui-primary-soft)]",
-    confirmDanger: false,
-    confirmType: "primary",
-  },
-  primary: {
-    icon: <Info size={20} className="text-[var(--ui-primary)]" />,
-    colorClass: "bg-[var(--ui-primary-soft)]",
-    confirmDanger: false,
-    confirmType: "primary",
-  },
+  info: infoConfig,
+  primary: infoConfig,
 };
 
 export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
@@ -78,7 +71,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             {cancelLabel}
           </Button>
           <Button
-            type={config.confirmType}
+            type="primary"
             danger={config.confirmDanger}
             loading={isLoading}
             onClick={onConfirm}
@@ -108,4 +101,3 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
     </Modal>
   );
 };
-

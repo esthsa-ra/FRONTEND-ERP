@@ -19,7 +19,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
 }) => {
   return (
     <div className={`flex flex-col items-center justify-center py-12 px-4 text-center gap-3 ${className}`}>
-      <div className="w-14 h-14 rounded-full bg-[rgba(247,27,98,0.12)] text-[var(--ui-danger)] flex items-center justify-center">
+      <div className="w-14 h-14 rounded-full bg-[color-mix(in_srgb,var(--ui-danger)_12%,transparent)] text-[var(--ui-danger)] flex items-center justify-center">
         <AlertCircle size={28} />
       </div>
       <div className="flex flex-col gap-1 max-w-sm">
@@ -44,4 +44,3 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
     </div>
   );
 };
-
