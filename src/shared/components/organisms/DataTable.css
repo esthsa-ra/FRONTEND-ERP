@@ -41,6 +41,13 @@
   transition: background-color 0.15s;
 }
 
+/*aqui es para que no se vea la fila el espacio en la tabla ,  de medicion de la tabla, que es 
+la que aparece cuando se hace scroll y se ve el scroll bar*/
+
+.erp-data-table .ant-table-tbody > tr.ant-table-measure-row {
+  visibility: collapse;
+}
+
 .erp-data-table .ant-table-tbody > tr:last-child > td {
   border-bottom: none !important;
 }
